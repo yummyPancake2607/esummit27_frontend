@@ -1,0 +1,147 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 13 11 / 0.42);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.stage[data-phase="closing"] .backdrop,
+.stage[data-phase="closed"] .backdrop {
+  opacity: 1;
+}
+
+.stage[data-phase="opening"] .backdrop {
+  opacity: 0;
+  transition: opacity 720ms ease 180ms;
+}
+
+.roller {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(#1a1814, #9b9486 35%, #4a453c 65%, #12100d);
+  box-shadow: 0 9px 18px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.railLeft,
+.railRight {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(90deg, #171512, #878073 40%, #2d2922 70%, #100f0c);
+  box-shadow: 4px 0 12px rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.railLeft {
+  left: 0;
+}
+
+.railRight {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.stage[data-phase="closing"] .roller,
+.stage[data-phase="closing"] .railLeft,
+.stage[data-phase="closing"] .railRight,
+.stage[data-phase="closed"] .roller,
+.stage[data-phase="closed"] .railLeft,
+.stage[data-phase="closed"] .railRight {
+  opacity: 1;
+}
+
+.stage[data-phase="opening"] .roller,
+.stage[data-phase="opening"] .railLeft,
+.stage[data-phase="opening"] .railRight {
+  opacity: 0;
+  transition: opacity 420ms ease 520ms;
+}
+
+.shutter {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, -104%, 0);
+  will-change: transform;
+}
+
+.stage[data-phase="ready"] .shutter {
+  transform: translate3d(0, -104%, 0);
+  transition: none;
+}
+
+.stage[data-phase="closing"] .shutter {
+  transform: translate3d(0, 0, 0);
+  transition: transform 260ms cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+
+.stage[data-phase="closed"] .shutter {
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+.stage[data-phase="opening"] .shutter {
+  transform: translate3d(0, -106%, 0);
+  transition: transform 1120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shutterTexture {
+  position: absolute;
+  inset: 0;
+  background-color: #9e9688;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgb(255 249 236 / 0.24), transparent 68%),
+    linear-gradient(90deg, rgb(16 15 13 / 0.54), transparent 16%, transparent 84%, rgb(16 15 13 / 0.56)),
+    repeating-linear-gradient(
+      to bottom,
+      #27241f 0px,
+      #d4cdbe 2px,
+      #bbb4a5 5px,
+      #cbc4b5 10px,
+      #a8a193 20px,
+      #958e80 28px,
+      #777064 33px,
+      #423d35 36px,
+      #221f1a 38px,
+      #595349 40px,
+      #b7b0a1 42px
+    );
+  box-shadow:
+    inset 0 22px 35px rgb(15 13 10 / 0.68),
+    inset 0 -30px 60px rgb(18 16 13 / 0.48);
+}
+
+.shutterEdge {
+  position: absolute;
+  right: 0;
+  bottom: -13px;
+  left: 0;
+  height: 15px;
+  background: linear-gradient(#343028, #8c8475 32%, #24211c 70%, #0d0c0a);
+  box-shadow: 0 18px 26px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none;
+  }
+}

@@ -27,6 +27,9 @@ export interface SummitEvent {
   organizers?: EventOrganizer[];
   poster?: string;
   registrationUrl: string | null;
+  unstopUrl?: string | null;
+  deadline?: string;
+  teamSize?: string;
   asset: string;
   color: string;
   status: "draft" | "published";

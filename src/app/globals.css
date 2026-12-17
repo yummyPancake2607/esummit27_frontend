@@ -1,6 +1,31 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #f14500 #141518;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #141518;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3a3b40;
+    border-radius: 999px;
+    border: 2px solid #141518;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f14500;
+  }
+
   body { @apply bg-white font-sans text-neutral-900; }
   h1 { @apply text-3xl font-semibold; }
   a { @apply underline underline-offset-4; }
@@ -20,6 +45,7 @@ body[data-home-shutter="active"] .site-footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .site-navbar,
   .site-footer { transition: none; }
 }

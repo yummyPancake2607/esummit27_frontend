@@ -1,10 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { publicNavigation } from "@/config/navigation";
 import { getEventLayout } from "@/features/events/data/events-experience";
 import type { SummitEvent } from "@/features/events/types/event";
 import { eventPath } from "@/features/events/utils/event-path";
@@ -80,6 +78,8 @@ export default function EventsPage({
   const craneDropRef = useRef<HTMLDivElement | null>(null);
   const cableSpoolRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const rotatorRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const rotationsRef = useRef<Record<string, number>>({});
   const shadowRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const positionsRef = useRef<Record<string, { x: number; y: number; z: number }>>({});
@@ -310,17 +310,62 @@ export default function EventsPage({
       setLaunchingSlug(slug);
 
       const btnEl = buttonRefs.current[slug];
+      const slotEl = slotRefs.current[slug];
+      const rotatorEl = rotatorRefs.current[slug];
       const sceneEl = sceneRef.current;
       const isDesktopCraneVisible =
         typeof window !== "undefined" && window.innerWidth > 900;
 
-      if (btnEl && sceneEl && isDesktopCraneVisible) {
-        const btnRect = btnEl.getBoundingClientRect();
+      if (btnEl && slotEl && sceneEl && isDesktopCraneVisible) {
         const sceneRect = sceneEl.getBoundingClientRect();
-        const frontEl = btnEl.querySelector<HTMLElement>(`.${styles.faceFront}`) ?? btnEl;
-        const boxRect = frontEl.getBoundingClientRect();
+        const slotRect = slotEl.getBoundingClientRect();
+        const rotationDeg = rotationsRef.current[slug] ?? 0;
+        const isTilted = Math.abs(rotationDeg) > 0.5;
 
-        const targetCenterX = boxRect.left + boxRect.width * 0.5;
+        // Clear any hover tilt so the box levels cleanly.
+        btnEl.dataset.launching = "true";
+        btnEl.style.setProperty("--rx", "0deg");
+        btnEl.style.setProperty("--ry", "0deg");
+        btnEl.style.setProperty("--glare", "0");
+
+        // Compute in-place straightening translation so the visual center stays put
+        // instead of swinging wildly around the (0,0) top-left transform origin.
+        let straightenDx = 0;
+        let straightenDy = 0;
+        if (isTilted && rotatorEl) {
+          const rad = (rotationDeg * Math.PI) / 180;
+          const cx0 = slotRect.width * 0.5;
+          const cy0 = slotRect.height * 0.505;
+          const rx = cx0 * Math.cos(rad) - cy0 * Math.sin(rad);
+          const ry = cx0 * Math.sin(rad) + cy0 * Math.cos(rad);
+          straightenDx = rx - cx0;
+          straightenDy = ry - cy0;
+
+          // Keep the straightened box comfortably inside the scene bounds.
+          const visibleLeft = slotRect.left + straightenDx + slotRect.width * 0.155;
+          const minLeft = sceneRect.left + sceneRect.width * 0.02;
+          if (visibleLeft < minLeft) {
+            straightenDx += minLeft - visibleLeft;
+          }
+          const visibleRight = slotRect.left + straightenDx + slotRect.width * 0.845;
+          const maxRight = sceneRect.right - sceneRect.width * 0.02;
+          if (visibleRight > maxRight) {
+            straightenDx -= visibleRight - maxRight;
+          }
+          const visibleTop = slotRect.top + straightenDy + slotRect.height * 0.21;
+          const minTop = sceneRect.top + sceneRect.height * 0.14;
+          if (visibleTop < minTop) {
+            straightenDy += minTop - visibleTop;
+          }
+
+          btnEl.dataset.latchPhase = "straightening";
+          rotatorEl.style.willChange = "transform";
+          rotatorEl.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+          rotatorEl.style.transform = `translate3d(${straightenDx.toFixed(1)}px, ${straightenDy.toFixed(1)}px, 0) rotate(0deg)`;
+        }
+
+        // Compute crane target on the straightened container's center & top steel roof.
+        const targetCenterX = slotRect.left + straightenDx + slotRect.width * 0.5;
         const restCableX = sceneRect.left + sceneRect.width * 0.10228;
         const targetCraneX = Math.max(
           -sceneRect.width * 0.04,
@@ -328,31 +373,36 @@ export default function EventsPage({
         );
 
         const restHookGrabY = sceneRect.top + sceneRect.width * 0.255;
-        const targetTopY = Math.max(btnRect.top, boxRect.top) + boxRect.height * 0.05;
+        const targetTopY = slotRect.top + straightenDy + slotRect.height * 0.215;
         const dropY = Math.max(0, targetTopY - restHookGrabY);
         const spoolScale = sceneRect.width > 0 ? dropY / sceneRect.width : 0;
 
+        // Trolley glides over the target immediately while tilted boxes straighten first.
         const crane = craneState.current;
-        crane.speed = 0.42;
+        crane.speed = 0.38;
         crane.targetX = targetCraneX;
         crane.active = true;
         scheduleFrame();
 
-        if (craneDropRef.current) {
-          craneDropRef.current.style.willChange = "transform";
-          craneDropRef.current.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0)`;
-        }
-        if (cableSpoolRef.current) {
-          cableSpoolRef.current.style.willChange = "transform";
-          cableSpoolRef.current.style.transform = `scale3d(1, ${spoolScale.toFixed(4)}, 1)`;
-        }
+        const straightenDelay = isTilted ? 280 : 0;
+
+        const tDrop = setTimeout(() => {
+          if (craneDropRef.current) {
+            craneDropRef.current.style.willChange = "transform";
+            craneDropRef.current.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0)`;
+          }
+          if (cableSpoolRef.current) {
+            cableSpoolRef.current.style.willChange = "transform";
+            cableSpoolRef.current.style.transform = `scale3d(1, ${spoolScale.toFixed(4)}, 1)`;
+          }
+        }, straightenDelay);
 
         const tLatch = setTimeout(() => {
           btnEl.dataset.latchPhase = "latched";
-        }, 190);
+        }, straightenDelay + 190);
 
         const tLift = setTimeout(() => {
-          const liftedY = Math.max(0, dropY - 14);
+          const liftedY = Math.max(0, dropY - 18);
           const liftedScale = sceneRect.width > 0 ? liftedY / sceneRect.width : 0;
           if (craneDropRef.current) {
             craneDropRef.current.style.transform = `translate3d(0, ${liftedY.toFixed(1)}px, 0)`;
@@ -361,13 +411,13 @@ export default function EventsPage({
             cableSpoolRef.current.style.transform = `scale3d(1, ${liftedScale.toFixed(4)}, 1)`;
           }
           btnEl.dataset.latchPhase = "lifting";
-        }, 310);
+        }, straightenDelay + 310);
 
         const tNav = setTimeout(() => {
           router.push(eventPath(slug));
-        }, 550);
+        }, straightenDelay + 560);
 
-        launchTimers.current.push(tLatch, tLift, tNav);
+        launchTimers.current.push(tDrop, tLatch, tLift, tNav);
       } else {
         if (btnEl) btnEl.dataset.latchPhase = "lifting";
         const tNav = setTimeout(() => {
@@ -447,40 +497,6 @@ export default function EventsPage({
         <a href="#event-containers" className={styles.skip}>
           Skip to events
         </a>
-        <header className={styles.header}>
-          <Link href="/" className={styles.summitLogo} aria-label="E-Summit home">
-            <Image
-              src="/images/events/e-summit-logo.png"
-              alt="E-Summit"
-              fill
-              sizes="(min-width: 901px) 12vw, 130px"
-              priority={animateEntrance}
-            />
-            <span>IIIT NAGPUR’S</span>
-          </Link>
-          <div className={styles.cellLogo}>
-            <Image
-              src="/images/events/e-cell-logo.png"
-              alt="E-Cell"
-              fill
-              sizes="(min-width: 901px) 5vw, 44px"
-              priority={animateEntrance}
-            />
-          </div>
-          <nav aria-label="Main navigation">
-            {publicNavigation
-              .filter(({ href }) => href !== "/gallery")
-              .map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={href === "/events" ? "page" : undefined}
-                >
-                  {label}
-                </Link>
-              ))}
-          </nav>
-        </header>
 
         <div ref={craneTrackRef} className={styles.craneTrack} aria-hidden="true">
           <div ref={craneSwingRef} className={styles.craneSwing}>
@@ -540,6 +556,7 @@ export default function EventsPage({
         >
           {events.map((event, index) => {
             const layout = getEventLayout(event, index);
+            rotationsRef.current[event.slug] = layout.rotation;
             const palette = CONTAINER_PALETTES[event.color] ?? CONTAINER_PALETTES.blue;
             const drop = DROP_CHOREOGRAPHY[event.slug] ?? {
               delayMs: index * 70,
@@ -585,7 +602,12 @@ export default function EventsPage({
                       animateEntrance && drop.joltDelayMs ? styles.joltWrap : styles.staticEntrance
                     }
                   >
-                    <div className={styles.rotator}>
+                    <div
+                      ref={(el) => {
+                        rotatorRefs.current[event.slug] = el;
+                      }}
+                      className={styles.rotator}
+                    >
                       {animateEntrance && (
                         <>
                           <div className={styles.shockwaveRing} aria-hidden="true" />
