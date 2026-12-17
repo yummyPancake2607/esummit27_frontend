@@ -1,11 +1,14 @@
 import { cache } from "react";
-import { sampleEvents } from "@/features/events/data/sample-events";
+import { mockEvents } from "@/features/events/data/events-experience";
 import type { SummitEvent } from "@/features/events/types/event";
 
-export const getAllEvents = cache(async (): Promise<SummitEvent[]> => {
-  return sampleEvents.filter((event) => event.status === "published");
+// Replace this loader with the backend/admin API; both /events, /events/[slug], and sitemap use it.
+export const getEvents = cache(async (): Promise<SummitEvent[]> => {
+  return mockEvents.filter((event) => event.status === "published");
 });
 
-export async function getEventBySlug(slug: string) {
-  return (await getAllEvents()).find((event) => event.slug === slug);
+export const getAllEvents = getEvents;
+
+export async function getEventBySlug(slug: string): Promise<SummitEvent | undefined> {
+  return (await getEvents()).find((event) => event.slug === slug);
 }

@@ -1,0 +1,625 @@
+/* Ancestor overrides apply only while the Events page is mounted. */
+:global(body):has(.page) { background: #e9dfc9; }
+:global(body):has(.page) > :global(.site-navbar),
+:global(body):has(.page) > :global(.site-footer) { display: none; }
+:global(main):has(> .page) { max-width: none; padding: 0; margin: 0; }
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  background: #e9dfc9;
+  color: #010102;
+  font-family: var(--font-events), sans-serif;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* ================= SCENE & HEADER (ORIGINAL #E9DFC9 CANVAS) ================= */
+.scene {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  width: min(100%, calc(100svh * 1728 / 1117));
+  aspect-ratio: 1728 / 1117;
+  margin-block: auto;
+  overflow: visible;
+  contain: layout style;
+}
+.page[data-animated="true"] .scene {
+  animation: yardImpactShake 1350ms linear 1 both;
+}
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; top: 0; left: 1rem; z-index: 30; transform: translateY(-150%); background: #fff; padding: 12px; color: #010102; text-decoration: none; }
+.skip:focus { transform: translateY(0); }
+
+.header {
+  position: absolute;
+  z-index: 10;
+  left: 2.25694cqw;
+  top: 2.19907cqw;
+  width: 93.46065cqw;
+  height: 7.2338cqw;
+  border-radius: 1.67824cqw;
+  background: #010102;
+  color: white;
+}
+.summitLogo { position: absolute; left: 2.25694cqw; top: 1.5625cqw; width: 11.6395cqw; height: 3.56498cqw; }
+.summitLogo img, .cellLogo img { object-fit: cover; }
+.summitLogo span { position: absolute; top: 0; left: .463cqw; font-family: var(--font-events-caption), sans-serif; font-size: .5787cqw; line-height: normal; }
+.cellLogo { position: absolute; left: 14.2361cqw; top: 1.1574cqw; width: 4.97685cqw; height: 4.97685cqw; }
+.header nav { position: absolute; left: 33.3333cqw; right: 4cqw; top: 3.24074cqw; height: 1.50463cqw; }
+.header nav a { position: absolute; top: 0; width: 7.92824cqw; color: white; }
+.header nav a:nth-child(1) { left: 0; }
+.header nav a:nth-child(2) { left: 7.92824cqw; }
+.header nav a:nth-child(3) { left: 15.85648cqw; text-align: center; }
+.header nav a:nth-child(4) { left: 26.96759cqw; }
+.header nav a:nth-child(5) { left: 38.0787cqw; }
+.header nav a:nth-child(6) { left: 48.14815cqw; }
+.header a { text-decoration: none; }
+.header nav a { font-size: 1.44676cqw; font-weight: 700; line-height: normal; transition: opacity 150ms ease, color 150ms ease; }
+.header nav a[aria-current] { color: #f14500; }
+.header nav a:hover { opacity: .75; }
+
+/* Animated Crane Rig: wide rAF tracking + dynamic pendulum swing + GPU scaleY spool drop */
+.craneTrack {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+  contain: layout style;
+}
+
+.craneSwing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 10.228cqw 0;
+}
+
+.crane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 10.228cqw 0;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.cable { position: absolute; left: 10.228cqw; top: 0; width: 8.93444cqw; height: .23148cqw; transform: rotate(90deg); transform-origin: 0 0; }
+.cableSpool {
+  position: absolute;
+  left: calc(10.228cqw - 1.5px);
+  top: 8.63cqw;
+  width: 3px;
+  height: 100cqw;
+  transform-origin: top center;
+  transform: scale3d(1, 0, 1);
+  background: linear-gradient(90deg, #16181d, #484d57 50%, #16181d);
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.craneDrop {
+  position: absolute;
+  inset: 0;
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.connector { position: absolute; left: 9.43955cqw; top: 8.63102cqw; width: 1.75185cqw; height: .34722cqw; }
+.hook { position: absolute; left: 2.25696cqw; top: 8.97824cqw; width: 16.16083cqw; height: 18.39444cqw; object-fit: cover; }
+
+/* Original Teal + Golden-Yellow Bottom Waves */
+.waves { position: absolute; inset: 0; pointer-events: none; overflow: visible; contain: layout style; }
+.tealWave, .yellowWave {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  width: max(104cqw, 104vw);
+  transform-origin: 0 0;
+  transform: translateX(-50%) matrix(.9997295,-.02325745,-.01045713,-.9999453,0,0);
+}
+.tealWave { top: 67.96174cqw; height: 16.11918cqw; animation: waveDriftA 11s ease-in-out infinite alternate; }
+.yellowWave { top: 70.37194cqw; height: 16.75962cqw; animation: waveDriftB 13s ease-in-out infinite alternate; }
+
+.page[data-animated="false"] .crane,
+.page[data-animated="false"] .tealWave,
+.page[data-animated="false"] .yellowWave,
+.page[data-paused="true"] .crane,
+.page[data-paused="true"] .tealWave,
+.page[data-paused="true"] .yellowWave {
+  animation-play-state: paused;
+}
+
+.page[data-animated="false"] .crane,
+.page[data-animated="false"] .tealWave,
+.page[data-animated="false"] .yellowWave {
+  animation: none;
+}
+
+/* ================= 9 TRUE CSS 3D EXTRUDED CONTAINERS ================= */
+.containers { list-style: none; margin: 0; padding: 0; }
+.containers[data-launching="true"] .slot:has(button[data-latch-phase]) {
+  z-index: 25 !important;
+}
+
+.slot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 36.5162cqw;
+  height: 20.54398cqw;
+  pointer-events: none;
+  contain: layout style;
+  isolation: isolate;
+}
+.slot:has(button:hover), .slot:has(button:focus-visible) { z-index: 9; }
+
+.entrance, .staticEntrance { width: 100%; height: 100%; pointer-events: none; }
+.entrance {
+  animation: heavyBoxDrop 680ms both;
+  animation-delay: var(--drop-delay, 0ms);
+}
+.joltWrap {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: sympatheticJolt 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--jolt-delay, 0ms) 1 both;
+}
+
+.rotator {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(var(--rotation));
+  transform-origin: 0 0;
+}
+
+/* Lightweight GPU-only shockwave ring + dust cloud on container impact */
+.shockwaveRing {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 14%;
+  height: 16%;
+  border-radius: 50%;
+  border: 2px solid rgb(120 96 62 / 0.45);
+  pointer-events: none;
+  opacity: 0;
+  animation: shockwaveExpand 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--drop-delay, 0ms) + 415ms) 1 both;
+}
+
+.dustPuff {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  height: 22%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(138 118 88 / 0.38) 0%,
+    rgb(168 148 118 / 0.16) 50%,
+    transparent 74%
+  );
+  animation: dustPuffBurst 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--drop-delay, 0ms) + 415ms) 1 both;
+}
+
+/* Grounded soft contact shadow (pure transform + opacity, zero expensive filter/blur) */
+.contactShadow {
+  --sx: 0px;
+  --sy: 0px;
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 13%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(18 14 8 / 0.42) 0%, rgb(18 14 8 / 0.14) 48%, transparent 74%);
+  pointer-events: none;
+  transform: translate3d(var(--sx), var(--sy), 0);
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+.rotator:has(.container:hover) .contactShadow {
+  transform: translate3d(var(--sx), calc(var(--sy) + 12%), 0) scale(1.04);
+  opacity: 0.78;
+}
+.rotator:has(.container[data-dragging="true"]) .contactShadow,
+.rotator:has(.container[data-latch-phase="lifting"]) .contactShadow {
+  transform: translate3d(var(--sx), calc(var(--sy) + 22%), 0) scale(0.86);
+  opacity: 0.34;
+}
+
+.container {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --glare: 0;
+  --drag-tilt: 0deg;
+  --depth: 2.8cqw;
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--drag-tilt));
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.container:hover, .container:focus-visible {
+  transform: perspective(1000px) translate3d(0, -.55cqw, 16px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.03);
+}
+
+.container[data-dragging="true"] {
+  cursor: grabbing;
+  transform: perspective(1000px) translate3d(0, 0, 28px) rotateX(var(--rx)) rotate(var(--drag-tilt)) scale(1.05);
+  transition: none;
+}
+.container[data-dragging="true"]:hover {
+  transform: perspective(1000px) translate3d(0, 0, 28px) rotateX(var(--rx)) rotate(var(--drag-tilt)) scale(1.05);
+}
+
+/* Click-to-open hook latch & upward lift states */
+.container[data-latch-phase="latched"] {
+  transform: perspective(1000px) translate3d(0, 3px, 10px) scale(1.02, 0.985);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.container[data-latch-phase="lifting"] {
+  transform: perspective(1000px) translate3d(0, -14px, 34px) rotateX(5deg) scale(1.045);
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container:focus-visible { outline: none; }
+
+/* 3D Extruded Steel Box Faces (lightweight gradient shading, zero inset box-shadow blur) */
+.cube {
+  pointer-events: auto;
+  position: absolute;
+  inset: 21.5% 15.8% 20.5%;
+  transform-style: preserve-3d;
+}
+
+.faceBack {
+  position: absolute;
+  inset: 0;
+  background: var(--c-dark);
+  transform: translateZ(calc(var(--depth) * -0.5));
+}
+
+.faceTop, .faceBottom, .faceLeft, .faceRight {
+  position: absolute;
+  backface-visibility: visible;
+}
+
+.faceTop {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--depth);
+  transform-origin: top center;
+  transform: translateZ(calc(var(--depth) * 0.5)) rotateX(-90deg);
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 4%, transparent 4% 96%, rgb(255 255 255 / 0.3) 96% 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.24) 0%, transparent 25%, rgb(0 0 0 / 0.2) 100%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 11px, rgb(0 0 0 / 0.14) 11px 14px),
+    linear-gradient(180deg, var(--c-top) 0%, var(--c-side) 100%);
+}
+
+.faceBottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--depth);
+  transform-origin: bottom center;
+  transform: translateZ(calc(var(--depth) * 0.5)) rotateX(90deg);
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.14) 0 4%, transparent 4% 96%, rgb(255 255 255 / 0.14) 96% 100%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.2) 0 3px, transparent 3px 13px),
+    linear-gradient(180deg, var(--c-dark) 0%, #111216 100%);
+}
+
+.faceLeft {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--depth);
+  transform-origin: left center;
+  transform: translateZ(calc(var(--depth) * 0.5)) rotateY(90deg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.26) 0 6%, transparent 6% 94%, rgb(255 255 255 / 0.16) 94% 100%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.26) 0%, transparent 32%, rgb(0 0 0 / 0.2) 100%),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.12) 0 2px, transparent 2px 9px, rgb(0 0 0 / 0.15) 9px 12px),
+    linear-gradient(90deg, var(--c-side) 0%, var(--c-dark) 100%);
+}
+
+.faceRight {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--depth);
+  transform-origin: right center;
+  transform: translateZ(calc(var(--depth) * 0.5)) rotateY(-90deg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.24) 0 6%, transparent 6% 94%, rgb(255 255 255 / 0.14) 94% 100%),
+    linear-gradient(270deg, rgb(0 0 0 / 0.26) 0%, transparent 32%, rgb(0 0 0 / 0.22) 100%),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.1) 0 2px, transparent 2px 9px, rgb(0 0 0 / 0.18) 9px 12px),
+    linear-gradient(270deg, var(--c-side) 0%, var(--c-dark) 100%);
+}
+
+/* Front Face carries original container PNG + label + glare + sheen */
+.faceFront {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(21% 15.5% 20%);
+  transform: translateZ(calc(var(--depth) * 0.5));
+}
+
+.faceFront img { object-fit: cover; pointer-events: none; }
+
+.faceFront::after {
+  content: "";
+  position: absolute;
+  inset: 22.5% 16.5% 21.5%;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+.container:hover .faceFront::after { opacity: .42; }
+.container:focus-visible .faceFront::after { opacity: 1; }
+
+/* Metallic sheen flash timed right as container lands */
+.landingSheen {
+  position: absolute;
+  inset: 21% 15.5% 20%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgb(255 255 255 / 0.44) 48%,
+    rgb(255 235 198 / 0.18) 55%,
+    transparent 74%
+  );
+  transform: translate3d(-120%, 0, 0);
+  animation: landingFlash 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--drop-delay, 0ms) + 415ms) 1 both;
+}
+
+/* Metallic flash on crane latch & lift */
+.latchFlash {
+  position: absolute;
+  inset: 21% 15.5% 20%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.55) 48%,
+    rgb(255 220 170 / 0.2) 56%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+}
+.container[data-latch-phase="lifting"] .latchFlash {
+  animation: landingFlash 300ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+/* Subtle specular glare sweep on hover */
+.hoverGlare {
+  position: absolute;
+  inset: 21% 15.5% 20%;
+  pointer-events: none;
+  opacity: var(--glare);
+  background: radial-gradient(
+    240px circle at var(--gx) var(--gy),
+    rgb(255 255 255 / 0.28) 0%,
+    rgb(255 255 255 / 0.08) 46%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease;
+}
+
+.label {
+  position: absolute;
+  left: var(--label-x);
+  top: var(--label-y);
+  width: var(--label-width);
+  transform: rotate(var(--label-rotation));
+  transform-origin: 0 0;
+  font-family: var(--font-events), sans-serif;
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  text-align: center;
+  white-space: pre-line;
+  text-shadow: 0 .23148cqw .26cqw rgb(0 0 0 / 0.9);
+  pointer-events: none;
+}
+
+/* ================= KEYFRAMES (GPU TRANSFORM/OPACITY ONLY) ================= */
+@keyframes sway {
+  from { transform: rotate(-.65deg); }
+  to { transform: rotate(.65deg); }
+}
+
+@keyframes waveDriftA {
+  from { transform: translateX(-50%) translate3d(0, 0, 0) matrix(.9997295,-.02325745,-.01045713,-.9999453,0,0); }
+  to { transform: translateX(-50%) translate3d(0, -.32cqw, 0) matrix(.9997295,-.02325745,-.01045713,-.9999453,0,0); }
+}
+
+@keyframes waveDriftB {
+  from { transform: translateX(-50%) translate3d(0, 0, 0) matrix(.9997295,-.02325745,-.01045713,-.9999453,0,0); }
+  to { transform: translateX(-50%) translate3d(0, .32cqw, 0) matrix(.9997295,-.02325745,-.01045713,-.9999453,0,0); }
+}
+
+@keyframes heavyBoxDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--drop-drift-x, -36px), var(--drop-y, -135vh), 0) rotate(var(--drop-tumble, -14deg)) scaleX(0.98) scaleY(1.02);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.38);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(calc(var(--drop-drift-x, -36px) * 0.45), calc(var(--drop-y, -135vh) * 0.5), 0) rotate(calc(var(--drop-tumble, -14deg) * 0.52)) scaleX(0.985) scaleY(1.02);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.38);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) rotate(var(--impact-tilt-a, 4deg)) scaleX(1.03) scaleY(0.94);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  75% {
+    transform: translate3d(0, -5px, 0) rotate(var(--impact-tilt-b, -1.8deg)) scaleX(0.99) scaleY(1.02);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  88% {
+    transform: translate3d(0, 2px, 0) rotate(var(--impact-tilt-c, 0.7deg)) scaleX(1.01) scaleY(0.985);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes sympatheticJolt {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  38% { transform: translate3d(0, 4px, 0); }
+}
+
+@keyframes yardImpactShake {
+  0%, 29%, 34%, 40%, 45%, 83%, 88%, 100% { transform: translate3d(0, 0, 0); }
+  31% { transform: translate3d(-2px, 4px, 0); }
+  32.5% { transform: translate3d(2px, -2px, 0); }
+  41.5% { transform: translate3d(3px, 4px, 0); }
+  43% { transform: translate3d(-2px, -2px, 0); }
+  85% { transform: translate3d(-2px, 3px, 0); }
+  86.5% { transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes shockwaveExpand {
+  0% { opacity: 0; transform: scale(0.35, 0.45); }
+  22% { opacity: 0.72; }
+  100% { opacity: 0; transform: scale(1.48, 1.28); }
+}
+
+@keyframes dustPuffBurst {
+  0% { opacity: 0; transform: scale(0.45, 0.5); }
+  26% { opacity: 0.7; transform: scale(1.08, 0.96); }
+  100% { opacity: 0; transform: scale(1.46, 1.18) translate3d(0, -5px, 0); }
+}
+
+@keyframes landingFlash {
+  0% { opacity: 0; transform: translate3d(-120%, 0, 0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(125%, 0, 0); }
+}
+
+/* ================= RESPONSIVE MOBILE GRID REFLOW (ZERO OVERFLOW) ================= */
+@media (max-width: 900px) {
+  .scene {
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 100svh;
+    padding: 14px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+  }
+  .header {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+  .summitLogo { position: relative; left: auto; top: auto; width: 122px; height: 38px; }
+  .summitLogo span { left: 4px; font-size: 6px; }
+  .cellLogo { position: relative; left: auto; top: auto; width: 44px; height: 44px; }
+  .header nav { position: static; width: 100%; height: auto; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .header nav a { position: static; width: auto; font-size: 14px; }
+  .header nav a:nth-child(3) { text-align: left; }
+  .craneTrack { display: none; }
+  .containers {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 4px 0 0;
+  }
+  .slot { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 426 / 200; min-width: 0; }
+  .rotator { transform: none; }
+  .dustPuff { left: 4%; right: 4%; bottom: -8%; height: 26%; }
+  .shockwaveRing { left: 6%; right: 6%; bottom: -6%; height: 20%; }
+  .contactShadow { left: 6%; right: 6%; bottom: -6%; height: 14%; }
+  .container { --depth: 10px; }
+  .cube { inset: 0; }
+  .faceFront { clip-path: none; overflow: hidden; border-radius: 4px; }
+  .faceFront img { width: 148.122% !important; height: 177.5% !important; max-width: none; left: -23.944% !important; top: -40% !important; }
+  .landingSheen, .latchFlash, .hoverGlare { inset: 0; }
+  .label { left: 4%; top: 50%; width: 92%; transform: translateY(-50%); font-size: clamp(19px, 3.6vw, 34px); line-height: 1.02; text-shadow: 0 3px 4px rgb(0 0 0 / 0.9); }
+  .faceFront::after { inset: 3px; }
+  .container:hover, .container:focus-visible { transform: perspective(900px) translate3d(0, -3px, 8px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.015); }
+  .waves { top: auto; height: 180px; bottom: 0; }
+  .tealWave { top: 68%; left: 50%; width: 112%; height: 150px; }
+  .yellowWave { top: 78%; left: 50%; width: 112%; height: 150px; }
+}
+
+@media (max-width: 599px) {
+  .containers { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .label { font-size: clamp(24px, 7vw, 38px); }
+  .header nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  .header nav a { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .crane,
+  .tealWave,
+  .yellowWave,
+  .entrance,
+  .joltWrap,
+  .shockwaveRing,
+  .dustPuff,
+  .landingSheen,
+  .latchFlash {
+    animation: none !important;
+  }
+  .craneTrack,
+  .craneSwing,
+  .craneDrop,
+  .cableSpool,
+  .contactShadow,
+  .container,
+  .faceFront::after,
+  .hoverGlare,
+  .header nav a {
+    transition: none !important;
+  }
+  .craneTrack, .craneSwing, .craneDrop, .container, .container:hover, .container:focus-visible, .container[data-dragging="true"] {
+    transform: none !important;
+  }
+  .faceFront { transform: none !important; }
+  .cube, .dustPuff, .shockwaveRing { display: none; }
+}
