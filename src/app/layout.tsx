@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Archivo_Black } from "next/font/google";
 import { site } from "@/config/site";
+import { NavigationTransition } from "@/components/layout/NavigationTransition";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({
@@ -29,7 +30,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivoBlack.variable} ${anton.variable}`}>
-      <body>{children}</body>
+      <body>
+        <NavigationTransition>{children}</NavigationTransition>
+      </body>
     </html>
   );
 }

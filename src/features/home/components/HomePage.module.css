@@ -325,3 +325,63 @@
   70% { transform: scaleY(1.6); filter: brightness(1.2); }
   100% { transform: translateY(-35px) scaleY(1.8); }
 }
+
+.navigationShutter {
+  z-index: 10000;
+  background: #151613;
+  transition: none;
+}
+
+.navigationShutter[data-state="preparing"] {
+  background: transparent;
+}
+
+.navigationShutter[data-state="preparing"] .shutter {
+  transform: translate3d(0, -102%, -15px) rotateX(4deg);
+}
+
+.navigationShutter .shutter {
+  transition-duration: 650ms;
+  transition-delay: 0ms;
+}
+
+.navigationShutter .shutterViewport {
+  transition-duration: 340ms;
+  transition-delay: 300ms;
+}
+
+.navigationShutter .railLeft,
+.navigationShutter .railRight {
+  transition-duration: 380ms;
+  transition-delay: 300ms;
+}
+
+.navigationShutter[data-state="opening"] .shutter {
+  transition-duration: 760ms;
+  transition-delay: 0ms;
+}
+
+.navigationShutter[data-state="opening"] .shutterViewport {
+  transition-duration: 340ms;
+  transition-delay: 300ms;
+}
+
+.navigationShutter[data-state="opening"] .railLeft,
+.navigationShutter[data-state="opening"] .railRight {
+  transition-delay: 300ms;
+}
+
+.navigationShutter[data-state="opening"]::before {
+  animation-duration: 450ms;
+  animation-delay: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigationShutter .shutter,
+  .navigationShutter .shutterViewport,
+  .navigationShutter .railLeft,
+  .navigationShutter .railRight {
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+}

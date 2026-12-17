@@ -1,0 +1,256 @@
+.canvas {
+  position: relative;
+  isolation: isolate;
+  width: calc(100vw - 24px);
+  max-width: 1500px;
+  height: clamp(500px, calc(100svh - 150px), 780px);
+  min-height: 500px;
+  margin: -28px 0 0 calc(50% - 50vw + 12px);
+  overflow: hidden;
+  background: #e9e2ca;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cables,
+.horizon,
+.ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cableOne,
+.cableTwo {
+  position: absolute;
+  top: -36px;
+  height: 255px;
+  width: 2px;
+  background: #28251e;
+}
+
+.cableOne { left: 10.4%; }
+.cableTwo { left: 11.9%; height: 220px; }
+
+.hook {
+  position: absolute;
+  left: calc(10.4% - 11px);
+  top: 207px;
+  width: 23px;
+  height: 41px;
+  background: repeating-linear-gradient(135deg, #f7b600 0 6px, #27231d 6px 9px);
+  clip-path: polygon(0 0, 100% 0, 88% 70%, 55% 100%, 30% 88%, 12% 69%);
+}
+
+.hook i {
+  position: absolute;
+  inset: 6px 3px auto;
+  height: 22px;
+  background: #f1a900;
+}
+
+.hookLineLeft,
+.hookLineRight {
+  position: absolute;
+  top: 267px;
+  left: calc(10.4% + 1px);
+  width: 88px;
+  height: 1px;
+  transform: rotate(141deg);
+  transform-origin: left center;
+  background: #29251d;
+}
+
+.hookLineRight {
+  transform: rotate(39deg);
+  transform-origin: left center;
+}
+
+.horizon {
+  top: auto;
+  bottom: 31px;
+  height: 120px;
+  background: #28766d;
+  clip-path: ellipse(76% 50% at 55% 100%);
+}
+
+.ground {
+  inset: auto 0 0;
+  height: 118px;
+  background: #f5bc45;
+  clip-path: ellipse(74% 66% at 50% 100%);
+}
+
+.container {
+  --metal-dark: #151515;
+  --metal: #315c9b;
+  --metal-light: #6390d2;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(205px, 24.5vw, 310px);
+  height: clamp(112px, 12vw, 145px);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotate(var(--rotation));
+  transform-origin: center;
+  border: 2px solid color-mix(in srgb, var(--metal-dark), white 15%);
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, #ffffff38 0%, transparent 14%, transparent 86%, #0005 100%),
+    repeating-linear-gradient(90deg, transparent 0 9px, #0003 10px 12px, #fff2 13px 15px, transparent 16px 22px),
+    linear-gradient(100deg, var(--metal-dark), var(--metal-light) 18%, var(--metal) 52%, var(--metal-dark));
+  box-shadow: 0 7px 0 #17171455, 0 13px 17px #2821163b, inset 0 0 0 4px #ffffff24, inset 0 -5px 8px #0004;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 150ms ease, filter 150ms ease;
+}
+
+.container::before,
+.container::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.container::before {
+  inset: 5px;
+  border: 1px solid #ffffff42;
+  box-shadow: inset 0 0 0 1px #0003;
+}
+
+.container::after {
+  inset: 0 auto 0 7px;
+  right: 5px;
+  top: auto;
+  bottom: -9px;
+  height: 9px;
+  transform: skewX(-28deg);
+  transform-origin: top;
+  border: 1px solid #0006;
+  background: repeating-linear-gradient(90deg, #1117 0 8px, #fff2 9px 11px, #0003 12px 20px);
+  box-shadow: 0 5px 5px #1b171044;
+}
+
+.container:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 9px 0 #17171455, 0 18px 22px #28211640, inset 0 0 0 4px #ffffff24;
+}
+
+.container:focus-visible {
+  outline: 3px solid #14120f;
+  outline-offset: 5px;
+}
+
+.dragging {
+  cursor: grabbing;
+  filter: brightness(1.09);
+  box-shadow: 0 18px 0 #17171438, 0 28px 30px #2821164d, inset 0 0 0 4px #ffffff30;
+  transition: none;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  max-width: 90%;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(22px, 3vw, 39px);
+  font-weight: 900;
+  line-height: 1.03;
+  text-align: center;
+  text-shadow: 2px 3px 1px #16120f, 0 0 4px #0008;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.hazardTop,
+.hazardBottom {
+  position: absolute;
+  left: 5px;
+  width: 23px;
+  height: 6px;
+  background: repeating-linear-gradient(130deg, #181713 0 4px, #f6c323 4px 8px);
+  pointer-events: none;
+}
+
+.hazardTop { top: 3px; }
+.hazardBottom { bottom: 3px; right: 5px; left: auto; }
+
+.rotateGrip {
+  position: absolute;
+  z-index: 2;
+  top: -24px;
+  left: 50%;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 2px solid #1b1a16;
+  border-radius: 50%;
+  background: #ffcf2e;
+  color: #16140f;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 4px #0005;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rotateGrip:active { cursor: grabbing; }
+
+.yellow { --metal-dark: #a97900; --metal: #efb600; --metal-light: #ffdb32; }
+.purple { --metal-dark: #4d086c; --metal: #8c1aba; --metal-light: #c13de1; }
+.orange { --metal-dark: #a52c00; --metal: #e84b0b; --metal-light: #ff7620; }
+.blue { --metal-dark: #174278; --metal: #3974bb; --metal-light: #6da3e7; }
+.steel { --metal-dark: #263e65; --metal: #466fa8; --metal-light: #7fa6d8; }
+.pink { --metal-dark: #a01957; --metal: #db4384; --metal-light: #ff80b6; }
+.bright-blue { --metal-dark: #003982; --metal: #0872e8; --metal-light: #1f9aff; }
+.green { --metal-dark: #003d25; --metal: #075b36; --metal-light: #19834d; }
+.red { --metal-dark: #9e1012; --metal: #d61920; --metal-light: #fb3a36; }
+
+@media (max-width: 800px) {
+  .canvas {
+    width: calc(100vw - 20px);
+    height: max(760px, calc(100svh - 130px));
+    margin-top: -16px;
+  }
+
+  .container {
+    width: clamp(170px, 28vw, 235px);
+    height: clamp(98px, 14vw, 120px);
+  }
+
+  .label { font-size: clamp(20px, 3.6vw, 29px); }
+}
+
+@media (max-width: 560px) {
+  .canvas {
+    width: calc(100vw - 12px);
+    height: max(970px, calc(100svh - 115px));
+    min-height: 970px;
+    margin-top: -8px;
+  }
+
+  .cableOne { left: 13%; }
+  .cableTwo { left: 17%; }
+  .hook { left: calc(13% - 11px); }
+  .hookLineLeft,
+  .hookLineRight { left: calc(13% + 1px); }
+
+  .container {
+    width: clamp(156px, 43vw, 205px);
+    height: 102px;
+  }
+
+  .label { font-size: clamp(18px, 5vw, 23px); }
+  .horizon { bottom: 28px; height: 100px; }
+  .ground { height: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container { transition: none; }
+}

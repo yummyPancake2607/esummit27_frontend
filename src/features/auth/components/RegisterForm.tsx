@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { useAnimatedNavigation } from "@/components/layout/NavigationTransition";
 import { getSafeRedirectPath, registerWithCredentials } from "@/features/auth/api/auth";
 import { GoogleAuthButton } from "@/features/auth/components/GoogleAuthButton";
 import { PasswordField } from "@/features/auth/components/PasswordField";
@@ -15,6 +16,7 @@ interface FieldErrors {
 
 export function RegisterForm() {
   const router = useRouter();
+  const navigate = useAnimatedNavigation();
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -57,7 +59,7 @@ export function RegisterForm() {
       });
 
       if (result.ok) {
-        router.push(getSafeRedirectPath(result.redirectTo));
+        await navigate(getSafeRedirectPath(result.redirectTo));
         router.refresh();
         return;
       }

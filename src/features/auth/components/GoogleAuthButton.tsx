@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { useAnimatedNavigation } from "@/components/layout/NavigationTransition";
 import { continueWithGoogle, getSafeRedirectPath } from "@/features/auth/api/auth";
 
 interface GoogleAuthButtonProps {
@@ -19,6 +20,7 @@ export function GoogleAuthButton({
   onError,
 }: GoogleAuthButtonProps) {
   const router = useRouter();
+  const navigate = useAnimatedNavigation();
   const [isLoading, setIsLoading] = useState(false);
 
   const label = mode === "sign-in" ? "Sign in with Google" : "Register with Google";
@@ -30,7 +32,7 @@ export function GoogleAuthButton({
     try {
       const result = await continueWithGoogle(mode);
       if (result.ok) {
-        router.push(getSafeRedirectPath(result.redirectTo ?? callbackUrl));
+        await navigate(getSafeRedirectPath(result.redirectTo ?? callbackUrl));
         router.refresh();
         return;
       }

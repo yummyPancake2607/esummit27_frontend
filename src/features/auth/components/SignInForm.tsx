@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { useAnimatedNavigation } from "@/components/layout/NavigationTransition";
 import { getSafeRedirectPath, signInWithCredentials } from "@/features/auth/api/auth";
 import { GoogleAuthButton } from "@/features/auth/components/GoogleAuthButton";
 import { PasswordField } from "@/features/auth/components/PasswordField";
@@ -18,6 +19,7 @@ interface FieldErrors {
 
 export function SignInForm({ callbackUrl }: SignInFormProps) {
   const router = useRouter();
+  const navigate = useAnimatedNavigation();
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -53,7 +55,7 @@ export function SignInForm({ callbackUrl }: SignInFormProps) {
       });
 
       if (result.ok) {
-        router.push(getSafeRedirectPath(result.redirectTo ?? callbackUrl));
+        await navigate(getSafeRedirectPath(result.redirectTo ?? callbackUrl));
         router.refresh();
         return;
       }

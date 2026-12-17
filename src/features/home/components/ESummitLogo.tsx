@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import styles from "./ESummitLogo.module.css";
 
 type LetterKey = "E" | "S" | "U" | "M1" | "M2" | "I" | "T";
 
 export function ESummitLogo() {
+  const logoId = useId().replace(/:/g, "");
   const [hovered, setHovered] = useState<LetterKey | null>(null);
   const [tapped, setTapped] = useState<LetterKey | null>(null);
 
@@ -38,14 +39,14 @@ export function ESummitLogo() {
         aria-hidden="true"
       >
         <defs>
-          <filter id="esummit-cast-shadow" x="-15%" y="-20%" width="140%" height="150%">
+          <filter id={`${logoId}-esummit-cast-shadow`} x="-15%" y="-20%" width="140%" height="150%">
             <feDropShadow dx="7" dy="10" stdDeviation="2.5" floodColor="#000000" floodOpacity="0.46" />
           </filter>
-          <filter id="esummit-gold-glow" x="-22%" y="-25%" width="150%" height="160%">
+          <filter id={`${logoId}-esummit-gold-glow`} x="-22%" y="-25%" width="150%" height="160%">
             <feDropShadow dx="0" dy="0" stdDeviation="7" floodColor="#f4b43a" floodOpacity="0.82" />
             <feDropShadow dx="8" dy="11" stdDeviation="3" floodColor="#000000" floodOpacity="0.52" />
           </filter>
-          <clipPath id="crane-hoist-clip">
+          <clipPath id={`${logoId}-crane-hoist-clip`}>
             <rect x="310" y="50" width="290" height="290" />
           </clipPath>
         </defs>
@@ -53,7 +54,7 @@ export function ESummitLogo() {
         {/* ================= E : Filing Cabinet Drawers ================= */}
         <g className={`${styles.letter} ${styles.letterE}`} {...letterProps("E", "Letter E filing cabinet")}>
           <rect x="16" y="42" width="204" height="274" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "E" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "E" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             {/* Block E Silhouette */}
             <path
               d="M 22 50 H 212 V 114 H 92 V 156 H 184 V 198 H 92 V 240 H 212 V 304 H 22 Z"
@@ -122,7 +123,7 @@ export function ESummitLogo() {
         {/* ================= S : Solid Architectural Block ================= */}
         <g className={`${styles.letter} ${styles.letterS}`} {...letterProps("S", "Letter S")}>
           <rect x="214" y="48" width="194" height="266" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "S" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "S" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             <path
               d="M 222 50 H 352 V 112 H 290 V 146 H 404 V 304 H 222 V 242 H 336 V 206 H 222 Z"
               fill="#ffffff"
@@ -143,7 +144,7 @@ export function ESummitLogo() {
         >
           {/* Generous hit zone covering crane mast, jib, and container */}
           <rect x="330" y="4" width="242" height="312" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "U" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+            <g className={styles.letterBody} filter={active === "U" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             {/* Crane Mast Base seated on S */}
             <g className={styles.craneMast}>
               {/* Turntable collar */}
@@ -190,7 +191,7 @@ export function ESummitLogo() {
                 <circle cx="503" cy="50" r="2.2" fill="#1b1d1e" />
 
                 {/* Clipped Hoist Mechanism */}
-                <g clipPath="url(#crane-hoist-clip)">
+                <g clipPath={`url(#${logoId}-crane-hoist-clip)`}>
                   <g className={styles.craneHoist}>
                     {/* Continuous Vertical Hoist Cables (extend into trolley) */}
                     <line x1="490" y1="15" x2="490" y2="84" stroke="#1b1d1e" strokeWidth="2.2" />
@@ -264,7 +265,7 @@ export function ESummitLogo() {
           {...letterProps("M2", "Bottom M box")}
         >
           <rect x="568" y="170" width="180" height="142" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "M2" || active === "M1" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "M2" || active === "M1" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             {/* Left 3D Side Face */}
             <polygon points="570,180 604,194 604,308 570,296" fill="#ffffff" stroke="#1b1d1e" strokeWidth="2.4" strokeLinejoin="round" />
             {/* Angled 3D Top Surface */}
@@ -290,7 +291,7 @@ export function ESummitLogo() {
           {...letterProps("M1", "Top M box")}
         >
           <rect x="570" y="42" width="176" height="138" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "M1" || active === "M2" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "M1" || active === "M2" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             {/* Right 3D Side Face */}
             <polygon points="722,52 742,56 742,174 722,176" fill="#ffffff" stroke="#1b1d1e" strokeWidth="2.4" strokeLinejoin="round" />
             {/* Front Upper M Box with two vertical arch slots */}
@@ -310,7 +311,7 @@ export function ESummitLogo() {
         {/* ================= i : Bouncing Pixel Dot & Pillar ================= */}
         <g className={`${styles.letter} ${styles.letterI}`} {...letterProps("I", "Letter i")}>
           <rect x="748" y="44" width="66" height="266" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "I" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "I" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             {/* Floating Square Dot */}
             <rect className={styles.iDot} x="752" y="50" width="54" height="54" fill="#ffffff" />
             {/* Vertical Stem */}
@@ -321,7 +322,7 @@ export function ESummitLogo() {
         {/* ================= T : Heavy Balance Beam / Stamp ================= */}
         <g className={`${styles.letter} ${styles.letterT}`} {...letterProps("T", "Letter T")}>
           <rect x="812" y="44" width="172" height="266" fill="transparent" />
-          <g className={styles.letterBody} filter={active === "T" ? "url(#esummit-gold-glow)" : "url(#esummit-cast-shadow)"}>
+          <g className={styles.letterBody} filter={active === "T" ? `url(#${logoId}-esummit-gold-glow)` : `url(#${logoId}-esummit-cast-shadow)`}>
             <path
               d="M 816 50 H 980 V 116 H 932 V 304 H 864 V 116 H 816 Z"
               fill="#ffffff"
