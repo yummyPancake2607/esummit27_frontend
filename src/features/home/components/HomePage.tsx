@@ -1,66 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TransitionEvent } from "react";
 import Link from "next/link";
 import styles from "./HomePage.module.css";
 import { CursorGlow } from "./CursorGlow";
 import { ESummitLogo } from "./ESummitLogo";
 
 type ShutterState = "closed" | "opening" | "open";
-const INTRO_STORAGE_KEY = "esummit-intro-complete";
-
-function subscribeToIntroStatus(callback: () => void) {
-  window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
-}
-
-function getIntroStatus() {
-  try {
-    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "true";
-  } catch {
-    return false;
-  }
-}
 
 export default function HomePage() {
   const [shutterState, setShutterState] = useState<ShutterState>("closed");
-  const introComplete = useSyncExternalStore(subscribeToIntroStatus, getIntroStatus, () => false);
-  const visibleState: ShutterState = introComplete ? "open" : shutterState;
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!introComplete && shutterState === "closed") {
-      startButton.current?.focus({ preventScroll: true });
-    }
-  }, [introComplete, shutterState]);
+    startButton.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
-    if (visibleState === "open") homeHeading.current?.focus();
-  }, [visibleState]);
+    if (shutterState === "open") homeHeading.current?.focus();
+  }, [shutterState]);
 
   useEffect(() => {
-    if (visibleState === "open") return;
+    if (shutterState === "open") return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previous; };
-  }, [visibleState]);
+  }, [shutterState]);
 
   useEffect(() => {
-    if (visibleState === "open") return;
+    if (shutterState === "open") return;
     document.body.dataset.homeShutter = "active";
     return () => { delete document.body.dataset.homeShutter; };
-  }, [visibleState]);
-
-  useEffect(() => {
-    if (shutterState !== "open") return;
-    try {
-      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "true");
-    } catch {
-      // The shutter animation should still run if session storage is unavailable.
-    }
   }, [shutterState]);
 
   useEffect(() => {
@@ -86,7 +59,7 @@ export default function HomePage() {
   }
 
   function openShutter() {
-    if (visibleState !== "closed") return;
+    if (shutterState !== "closed") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShutterState("open");
       return;
@@ -113,7 +86,7 @@ export default function HomePage() {
     <>
       <CursorGlow />
       <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
-      <section className={styles.homePlaceholder} data-state={visibleState} aria-labelledby="home-heading" aria-hidden={visibleState !== "open"} inert={visibleState !== "open"}>
+      <section className={styles.homePlaceholder} data-state={shutterState} aria-labelledby="home-heading" aria-hidden={shutterState !== "open"} inert={shutterState !== "open"}>
         <p className={styles.eyebrow}>IIIT Nagpur presents</p>
         <h1 id="home-heading" ref={homeHeading} tabIndex={-1}>E-Summit 2K27</h1>
         <p>The home page is taking shape. Explore what is already here.</p>
@@ -123,8 +96,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {visibleState !== "open" && (
-        <div className={styles.shutterStage} data-state={visibleState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>
+      {shutterState !== "open" && (
+        <div className={styles.shutterStage} data-state={shutterState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>
           <div className={styles.shutterViewport}>
             <div className={styles.roller} aria-hidden="true" />
             <div className={styles.shutter} onTransitionEnd={finishOpening}>
@@ -143,7 +116,7 @@ export default function HomePage() {
                   className={styles.startButton}
                   type="button"
                   onClick={openShutter}
-                  disabled={visibleState === "opening"}
+                  disabled={shutterState === "opening"}
                 >
                   GET STARTED
                 </button>
