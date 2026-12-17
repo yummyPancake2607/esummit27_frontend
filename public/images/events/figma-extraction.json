@@ -1,0 +1,2367 @@
+{
+  "source": {
+    "fileKey": "X6lu1yj8HciNt4yWeinsoj",
+    "nodeId": "2007:479",
+    "previousNodeId": "797:52",
+    "note": "Previous node is absent. Only the supplied Events component and its descendant assets were inspected. Raw Figma coordinates/transforms are preserved; rotations have the opposite sign from CSS rotation."
+  },
+  "assets": {
+    "crane-hook.png": "8102c6b374b995d1.png",
+    "container-hackathon.png": "c5bcff5eb9759d56.png",
+    "container-ipl-auction.png": "a2a64bf159aa9637.png",
+    "container-pitchers.png": "f0e32cffd4cecb6c.png",
+    "container-merger-crash.png": "775240801aaf914c.png",
+    "container-rebranding-wars.png": "74b6935bc03cdd7b.png",
+    "container-startup-street.png": "67e94cb118cbfacb.png",
+    "container-workshops.png": "20771abb5e52b2ba.png",
+    "container-nagpur-startup.png": "c7577c16b46afa83.png",
+    "e-cell-logo.png": "43f57efd793a2eaf.png",
+    "e-summit-logo.png": "95bbb802e718dc6c.png",
+    "crane-cable-connector.svg": "e4e5ca49ab694791.svg",
+    "crane-upper-cable.svg": "4253ac521c8828dd.svg",
+    "wave-teal.svg": "ca0ded91f9aed8a9.svg",
+    "wave-yellow.svg": "27559a25b582ec09.svg"
+  },
+  "oldNodeExists": false,
+  "nodes": [
+    {
+      "id": "2007:479",
+      "type": "COMPONENT",
+      "name": "MacBook Pro 16\" - 9",
+      "x": 2033,
+      "y": 1263,
+      "width": 1728,
+      "height": 1117,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.9137254953384399,
+            "g": 0.8745098114013672,
+            "b": 0.7882353067398071
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          2033
+        ],
+        [
+          0,
+          1,
+          1263
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:74",
+      "type": "VECTOR",
+      "name": "Rectangle 26",
+      "x": -49.97154998779297,
+      "y": 1174.3787841796875,
+      "width": 1796.7745361328125,
+      "height": 278.5394287109375,
+      "rotation": 1.33267383942253,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.19607843458652496,
+            "g": 0.41960784792900085,
+            "b": 0.40784314274787903
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          0.9997295141220093,
+          -0.010457132011651993,
+          -49.97154998779297
+        ],
+        [
+          -0.02325744926929474,
+          -0.9999452829360962,
+          1174.3787841796875
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:70",
+      "type": "VECTOR",
+      "name": "Rectangle 25",
+      "x": -31.407718658447266,
+      "y": 1216.027099609375,
+      "width": 1796.7745361328125,
+      "height": 289.606201171875,
+      "rotation": 1.33267383942253,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.9490196108818054,
+            "g": 0.7098039388656616,
+            "b": 0.2666666805744171
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          0.9997295141220093,
+          -0.010457132011651993,
+          -31.407718658447266
+        ],
+        [
+          -0.02325744926929474,
+          -0.9999452829360962,
+          1216.027099609375
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:80",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 4",
+      "x": 582,
+      "y": 798,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "5b8309621233dc4faa6d34a225cf7f3c0d41b956"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "06fd88e88b3b97956475ce802201faa4369b4ab7"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          582
+        ],
+        [
+          0,
+          1,
+          798
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:88",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 8",
+      "x": 1057,
+      "y": 798,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "55dc72fabf697561faa778643573402e42cd9256"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "191738b841c48f8bc5a5fdc0280e63854470e2a6"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          1057
+        ],
+        [
+          0,
+          1,
+          798
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:90",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 9",
+      "x": 92,
+      "y": 798,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "4e2716b7e727fbce568959d0ca6dead554c8657c"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "b8391b5c0f3b4ec452575a80e0d9bb471a81ff79"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          92
+        ],
+        [
+          0,
+          1,
+          798
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:92",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 10",
+      "x": 328,
+      "y": 601,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "1acd30b6f888cadc9c2bac20ccda26c1125c6683"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "7ccd025497f3f6df4559208d72665100cc7d6e22"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          328
+        ],
+        [
+          0,
+          1,
+          601
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:94",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 11",
+      "x": 813,
+      "y": 601,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "202e1c10d67065f28601ab53c4dcaf32d26dfeeb"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "65c26b96c24f45eb0eb2c795570b5a5c0c0bb7d2"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          813
+        ],
+        [
+          0,
+          1,
+          601
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:96",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 12",
+      "x": 582,
+      "y": 403,
+      "width": 631,
+      "height": 355,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "7fb4a11444a48df5f056bf43e8a2a97d93ca239c"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "0e4bad94da1fc8af70d47f8e407e5c9fa47d0094"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          582
+        ],
+        [
+          0,
+          1,
+          403
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:98",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 13",
+      "x": 1362.7041015625,
+      "y": 308,
+      "width": 631,
+      "height": 355,
+      "rotation": -47.73241131794387,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "1acd30b6f888cadc9c2bac20ccda26c1125c6683"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "7ccd025497f3f6df4559208d72665100cc7d6e22"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          0.6725940108299255,
+          -0.7400116920471191,
+          1362.7041015625
+        ],
+        [
+          0.7400116920471191,
+          0.6725940108299255,
+          308
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:100",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 14",
+      "x": 821,
+      "y": 209.4740447998047,
+      "width": 631,
+      "height": 355,
+      "rotation": 4.132696615384939,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "e87d0b858951187f4426645fc35170ea66ee5843"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "762d35750e4ad3a8829278436189c64c637a380a"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          0.9973998069763184,
+          0.07206663489341736,
+          821
+        ],
+        [
+          -0.07206663489341736,
+          0.9973998069763184,
+          209.4740447998047
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:102",
+      "type": "RECTANGLE",
+      "name": "Bienvenidos 15",
+      "x": -8,
+      "y": 791.7808837890625,
+      "width": 631,
+      "height": 355,
+      "rotation": 51.20269658809699,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "0ce7fba8f87368bec0fdabcd2f92ecc69558ecbb"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "56190e4203d5ae4dc3ec8ebdf78d6b05baa72f76"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          0.6265671253204346,
+          0.7793674468994141,
+          -8
+        ],
+        [
+          -0.7793674468994141,
+          0.6265671253204346,
+          791.7808837890625
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:121",
+      "type": "TEXT",
+      "name": "STARTUP STREET",
+      "x": 740,
+      "y": 515,
+      "width": 317,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          740
+        ],
+        [
+          0,
+          1,
+          515
+        ]
+      ],
+      "characters": "STARTUP STREET\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "804:135",
+      "type": "TEXT",
+      "name": "CRASH",
+      "x": 1352.3558349609375,
+      "y": 512,
+      "width": 317,
+      "height": 132,
+      "rotation": -47.52266978292469,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          0.6752984523773193,
+          -0.737544596195221,
+          1352.3558349609375
+        ],
+        [
+          0.737544596195221,
+          0.6752984523773193,
+          512
+        ]
+      ],
+      "characters": "CRASH\n\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "804:137",
+      "type": "TEXT",
+      "name": "NAGPUR STARTUP",
+      "x": 183,
+      "y": 743.89453125,
+      "width": 317,
+      "height": 132,
+      "rotation": 50.86785592437883,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          0.6311110854148865,
+          0.7756924629211426,
+          183
+        ],
+        [
+          -0.7756924629211426,
+          0.6311110854148865,
+          743.89453125
+        ]
+      ],
+      "characters": "NAGPUR STARTUP\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "797:123",
+      "type": "TEXT",
+      "name": "MERGER",
+      "x": 485,
+      "y": 747,
+      "width": 317,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          0,
+          1,
+          747
+        ]
+      ],
+      "characters": "MERGER",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "797:127",
+      "type": "TEXT",
+      "name": "PITCHERS",
+      "x": 215,
+      "y": 956,
+      "width": 386,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          215
+        ],
+        [
+          0,
+          1,
+          956
+        ]
+      ],
+      "characters": "PITCHERS\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "797:129",
+      "type": "TEXT",
+      "name": "HACKATHON",
+      "x": 701,
+      "y": 925,
+      "width": 386,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          701
+        ],
+        [
+          0,
+          1,
+          925
+        ]
+      ],
+      "characters": "HACKATHON",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "804:131",
+      "type": "TEXT",
+      "name": "IPL AUCTION",
+      "x": 1180,
+      "y": 925,
+      "width": 386,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          1180
+        ],
+        [
+          0,
+          1,
+          925
+        ]
+      ],
+      "characters": "IPL \nAUCTION\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 64,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "804:133",
+      "type": "TEXT",
+      "name": "WORKSHOPS",
+      "x": 909,
+      "y": 345.1067199707031,
+      "width": 469.8900146484375,
+      "height": 132,
+      "rotation": 3.7957549834229907,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          0.9978063702583313,
+          0.06619997322559357,
+          909
+        ],
+        [
+          -0.06619997322559357,
+          0.9978063702583313,
+          345.1067199707031
+        ]
+      ],
+      "characters": "WORKSHOPS",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 56,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "797:125",
+      "type": "TEXT",
+      "name": "REBRANDING WARS",
+      "x": 899,
+      "y": 732,
+      "width": 462,
+      "height": 132,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 4,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": false
+        }
+      ],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          899
+        ],
+        [
+          0,
+          1,
+          732
+        ]
+      ],
+      "characters": "REBRANDING WARS\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "ExtraBold",
+        "variationSettings": {
+          "wght": 800,
+          "wdth": 100
+        }
+      },
+      "fontSize": 56,
+      "fontWeight": 800,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:213",
+      "type": "RECTANGLE",
+      "name": "Rectangle 24",
+      "x": 39,
+      "y": 38,
+      "width": 1615,
+      "height": 125,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.003921568859368563,
+            "g": 0.003921568859368563,
+            "b": 0.007843137718737125
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          39
+        ],
+        [
+          0,
+          1,
+          38
+        ]
+      ],
+      "cornerRadius": 29
+    },
+    {
+      "id": "845:214",
+      "type": "RECTANGLE",
+      "name": "Copy of Udyam E-Cell (White) 4",
+      "x": 285,
+      "y": 58,
+      "width": 86,
+      "height": 86,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "f5d906e95bdda7b14588671163c9d27342f0154a"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          285
+        ],
+        [
+          0,
+          1,
+          58
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "845:216",
+      "type": "RECTANGLE",
+      "name": "Frame 30 1",
+      "x": 78,
+      "y": 65,
+      "width": 201.13058471679688,
+      "height": 61.60282516479492,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "36b33d81292a1dee704f3c1bd188ba58ba72c7fb"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "863729f5e2b1281337407cd6df80be91098bf698"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          78
+        ],
+        [
+          0,
+          1,
+          65
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "845:217",
+      "type": "TEXT",
+      "name": "IIIT NAGPUR’S",
+      "x": 86,
+      "y": 65,
+      "width": 154,
+      "height": 30,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          86
+        ],
+        [
+          0,
+          1,
+          65
+        ]
+      ],
+      "characters": "IIIT NAGPUR’S",
+      "fontName": {
+        "family": "Cuprum",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400
+        }
+      },
+      "fontSize": 10,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:265",
+      "type": "TEXT",
+      "name": "Home",
+      "x": 615,
+      "y": 153,
+      "width": 137,
+      "height": 26,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "Home",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:266",
+      "type": "TEXT",
+      "name": "About",
+      "x": 752,
+      "y": 153,
+      "width": 137,
+      "height": 52,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          752
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "About\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:267",
+      "type": "TEXT",
+      "name": "Events",
+      "x": 889,
+      "y": 153,
+      "width": 137,
+      "height": 26,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.9459134340286255,
+            "g": 0.2713686227798462,
+            "b": 0
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          889
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "Events",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:268",
+      "type": "TEXT",
+      "name": "Sponsors",
+      "x": 1081,
+      "y": 153,
+      "width": 137,
+      "height": 26,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          1081
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "Sponsors",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:269",
+      "type": "TEXT",
+      "name": "Speakers",
+      "x": 1273,
+      "y": 153,
+      "width": 137,
+      "height": 78,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          1273
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "Speakers\n\n",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "845:270",
+      "type": "TEXT",
+      "name": "Contact",
+      "x": 1447,
+      "y": 153,
+      "width": 137,
+      "height": 26,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          1447
+        ],
+        [
+          0,
+          1,
+          153
+        ]
+      ],
+      "characters": "Contact",
+      "fontName": {
+        "family": "Anybody",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700,
+          "wdth": 100
+        }
+      },
+      "fontSize": 25,
+      "fontWeight": 700,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      }
+    },
+    {
+      "id": "797:113",
+      "type": "RECTANGLE",
+      "name": "El gancho de la grúa levanta el contenedor de carga de metal_ _ Vector Premium 1",
+      "x": 39.0002828091383,
+      "y": 155.1439971923828,
+      "width": 279.2591552734375,
+      "height": 317.8559875488281,
+      "rotation": 0,
+      "fills": [
+        {
+          "type": "IMAGE",
+          "visible": false,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "a6e3ba7429cb01d34c1d6c23ff0c21af9d540135"
+        },
+        {
+          "type": "IMAGE",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "scaleMode": "FILL",
+          "scalingFactor": 0.5,
+          "rotation": 0,
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "e947d2ee741e073bcf9dcb6e3779aba43727fb5c"
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "effects": [],
+      "relativeTransform": [
+        [
+          1,
+          0,
+          39.0002828091383
+        ],
+        [
+          0,
+          1,
+          155.1439971923828
+        ]
+      ],
+      "cornerRadius": 0
+    },
+    {
+      "id": "797:116",
+      "type": "LINE",
+      "name": "Line 5",
+      "x": 176.73785400390625,
+      "y": 0,
+      "width": 154.38720703125,
+      "height": 0,
+      "rotation": -89.99999749552194,
+      "fills": [],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokeWeight": 4,
+      "effects": [],
+      "relativeTransform": [
+        [
+          4.371138828673793e-8,
+          -1,
+          176.73785400390625
+        ],
+        [
+          1,
+          4.3711402497592644e-8,
+          0
+        ]
+      ]
+    }
+  ]
+}
