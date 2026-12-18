@@ -43,37 +43,62 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
           </p>
 
           <div className={styles.editionBadge} aria-hidden="true">
-            <div className={styles.ribbonTeal} />
-            <div className={styles.ribbonGold} />
+            <div className={styles.ribbonTeal}>
+              <span className={styles.tealStripesLeft} />
+              <span className={styles.tealStripesRight} />
+            </div>
+
+            <div className={styles.ribbonGold}>
+              <span className={styles.goldSheen} />
+              <span className={styles.goldInnerFrame} />
+              <span className={`${styles.rivet} ${styles.rivetTl}`} />
+              <span className={`${styles.rivet} ${styles.rivetTr}`} />
+              <span className={`${styles.rivet} ${styles.rivetBl}`} />
+              <span className={`${styles.rivet} ${styles.rivetBr}`} />
+            </div>
+
             <p className={styles.editionText}>
               <span className={styles.editionWord}>The</span>
-              <span className={styles.garageWord}>GARAGE</span>
+              <span className={styles.garageHousing}>
+                <span className={styles.garageSparks}>
+                  <i className={styles.spark} />
+                  <i className={styles.spark} />
+                  <i className={styles.spark} />
+                  <i className={styles.spark} />
+                </span>
+                <span className={styles.garageGlow} aria-hidden="true">
+                  GARAGE
+                </span>
+                <span className={styles.garageWord}>GARAGE</span>
+              </span>
               <span className={styles.editionWord}>edition</span>
             </p>
           </div>
         </div>
       </div>
 
-      <div className={styles.goldGear} aria-hidden="true">
-        <Image
-          src="/images/homepage/hero-gear-gold.png"
-          alt=""
-          width={1024}
-          height={1024}
-          priority
-          className={styles.wordmarkImage}
-        />
-      </div>
+      <div className={styles.gearsCluster} aria-hidden="true">
+        <div className={styles.goldGear}>
+          <Image
+            src="/images/homepage/hero-gear-gold.png"
+            alt=""
+            width={1024}
+            height={1024}
+            priority
+            className={styles.wordmarkImage}
+          />
+        </div>
 
-      <div className={styles.largeGear} aria-hidden="true">
-        <Image
-          src="/images/homepage/hero-gear-large.png"
-          alt=""
-          width={2160}
-          height={2160}
-          priority
-          className={styles.wordmarkImage}
-        />
+        <div className={styles.largeGear}>
+          <Image
+            src="/images/homepage/hero-gear-large.png"
+            alt=""
+            width={2160}
+            height={2160}
+            priority
+            className={styles.wordmarkImage}
+          />
+        </div>
       </div>
     </section>
   );
