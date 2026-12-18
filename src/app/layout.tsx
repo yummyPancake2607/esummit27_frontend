@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Archivo_Black } from "next/font/google";
+import { RouteShutter } from "@/components/layout/RouteShutter";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -29,7 +30,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivoBlack.variable} ${anton.variable}`}>
-      <body>{children}</body>
+      <body>
+        <RouteShutter />
+        {children}
+      </body>
     </html>
   );
 }
