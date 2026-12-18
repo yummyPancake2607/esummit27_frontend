@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Anybody, Archivo_Black, Cuprum } from "next/font/google";
+import { RouteShutter } from "@/components/layout/RouteShutter";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -47,7 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <RouteShutter />
+        {children}
+      </body>
     </html>
   );
 }

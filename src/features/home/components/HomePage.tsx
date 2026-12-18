@@ -6,8 +6,14 @@ import { CursorGlow } from "./CursorGlow";
 import { ESummitLogo } from "./ESummitLogo";
 import { HomeHero, type ShutterState } from "./HomeHero";
 
+// Persists across client-side navigation so returning to Home doesn't re-lock behind the welcome shutter,
+// while resetting automatically on a full page load/refresh.
+let hasEnteredHome = false;
+
 export default function HomePage() {
-  const [shutterState, setShutterState] = useState<ShutterState>("closed");
+  const [shutterState, setShutterState] = useState<ShutterState>(() =>
+    hasEnteredHome ? "open" : "closed"
+  );
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -59,6 +65,7 @@ export default function HomePage() {
   function openShutter() {
     if (shutterState !== "closed") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasEnteredHome = true;
       setShutterState("open");
       return;
     }
@@ -71,12 +78,16 @@ export default function HomePage() {
     }
     setShutterState("opening");
     // Complete the reveal if a browser suppresses transitionend.
-    fallbackTimer.current = setTimeout(() => setShutterState("open"), 2050);
+    fallbackTimer.current = setTimeout(() => {
+      hasEnteredHome = true;
+      setShutterState("open");
+    }, 2050);
   }
 
   function finishOpening(event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
     if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
+    hasEnteredHome = true;
     setShutterState("open");
   }
 

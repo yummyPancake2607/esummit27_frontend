@@ -1,0 +1,381 @@
+:global(body):has(.page) {
+  background: #0c0c0e;
+}
+
+:global(body):has(.page) > :global(.site-footer) {
+  display: none;
+}
+
+:global(main):has(> .page) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 68% 64% at 48% 52%, #242427 0%, #17171a 48%, #0b0b0d 100%);
+  color: #f4f1ea;
+  padding: clamp(112px, 12vw, 172px) clamp(24px, 4.5vw, 76px) 64px;
+}
+
+/* Subtle ambient vignette & grain sheen */
+.backdropGlow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 78% 36%, rgb(138 30 42 / 0.12) 0%, transparent 46%),
+    radial-gradient(circle at 18% 78%, rgb(255 255 255 / 0.03) 0%, transparent 42%);
+}
+
+/* ================= INTERACTIVE HANGING TIE ================= */
+/* z-index 40 keeps the tie behind the shared Navbar (z-index 50), matching the reference */
+.tieAnchor {
+  position: fixed;
+  top: -8px;
+  right: clamp(32px, 10.5vw, 185px);
+  z-index: 40;
+  width: clamp(132px, 14.2vw, 224px);
+  height: clamp(460px, 72vh, 720px);
+  perspective: 900px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tieSwing {
+  --tie-rz: 0deg;
+  --tie-ry: 0deg;
+  --tie-rx: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 50%;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--tie-rz)) rotateY(var(--tie-ry)) rotateX(var(--tie-rx));
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms ease;
+  filter:
+    drop-shadow(-14px 22px 26px rgb(0 0 0 / 0.65))
+    drop-shadow(0 0 0px rgb(198 44 62 / 0));
+  will-change: transform, filter;
+}
+
+.tieAnchor:hover .tieSwing,
+.tieAnchor:focus-visible .tieSwing {
+  filter:
+    drop-shadow(-10px 24px 32px rgb(0 0 0 / 0.72))
+    drop-shadow(0 0 24px rgb(196 42 60 / 0.52))
+    drop-shadow(0 0 52px rgb(241 85 34 / 0.24));
+  animation: clothFlutter 3.1s ease-in-out infinite;
+}
+
+.tieSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Silk cloth specular sheen overlay clipped to tie silhouette */
+.tieSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  clip-path: polygon(16% 0%, 84% 0%, 94% 81%, 50% 100%, 6% 81%);
+  background:
+    radial-gradient(
+      210px 280px at var(--sheen-x) var(--sheen-y),
+      rgb(255 214 204 / 0.34) 0%,
+      rgb(255 150 138 / 0.14) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 28%,
+      rgb(255 255 255 / 0.12) 48%,
+      transparent 66%
+    );
+  mix-blend-mode: screen;
+}
+
+.tieAnchor:hover .tieSheen,
+.tieAnchor:focus-visible .tieSheen {
+  opacity: 1;
+}
+
+/* Subtle breathing cloth wave shimmer on hover */
+.tieClothWave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: polygon(16% 0%, 84% 0%, 94% 81%, 50% 100%, 6% 81%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.08) 22%,
+    rgb(0 0 0 / 0.14) 45%,
+    rgb(255 255 255 / 0.09) 68%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  transition: opacity 300ms ease;
+}
+
+.tieAnchor:hover .tieClothWave {
+  opacity: 1;
+  animation: silkFoldRipple 2.4s ease-in-out infinite;
+}
+
+/* ================= CONTENT AREA (LEFT & CENTER) ================= */
+.content {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 1340px);
+  margin: 0 auto;
+  padding-right: clamp(0px, 19vw, 290px);
+}
+
+.legacyHero {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f14500;
+  margin-bottom: 12px;
+}
+
+.eyebrowLine {
+  width: 28px;
+  height: 1.5px;
+  background: #f14500;
+}
+
+.legacyTitle {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.1vw, 5.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: #111114;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.09),
+    0 -1px 0 rgb(0 0 0 / 0.85),
+    0 18px 42px rgb(0 0 0 / 0.55);
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.12);
+}
+
+.subtitle {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: rgb(244 241 234 / 0.72);
+}
+
+/* Speaker cards grid */
+.rosterGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.speakerCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: #f4f1ea;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.speakerCard:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgb(196 42 60 / 0.65);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.75), 0 0 24px -10px rgb(196 42 60 / 0.35);
+}
+
+.speakerCard:focus-visible {
+  outline: 2px solid #f14500;
+  outline-offset: 3px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.editionTag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgb(146 31 44 / 0.32);
+  border: 1px solid rgb(214 68 84 / 0.38);
+  color: #ffcfd4;
+}
+
+.cardArrow {
+  color: rgb(255 255 255 / 0.55);
+  font-size: 16px;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+.speakerCard:hover .cardArrow {
+  transform: translateX(4px);
+  color: #f14500;
+}
+
+.speakerName {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.speakerRole {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgb(244 241 234 / 0.68);
+}
+
+/* Speaker detail subpage */
+.detailWrap {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  color: #f4f1ea;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.backLink:hover {
+  border-color: rgb(241 69 0 / 0.7);
+  transform: translateX(-2px);
+}
+
+.detailCard {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  backdrop-filter: blur(12px);
+}
+
+.detailCard h1 {
+  margin: 10px 0 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+@keyframes clothFlutter {
+  0%, 100% {
+    transform: rotateZ(var(--tie-rz)) rotateY(var(--tie-ry)) rotateX(var(--tie-rx)) skewX(0deg);
+  }
+  33% {
+    transform: rotateZ(calc(var(--tie-rz) + 1.3deg)) rotateY(calc(var(--tie-ry) + 3deg)) rotateX(calc(var(--tie-rx) + 1deg)) skewX(0.65deg);
+  }
+  66% {
+    transform: rotateZ(calc(var(--tie-rz) - 1.1deg)) rotateY(calc(var(--tie-ry) - 2.5deg)) rotateX(calc(var(--tie-rx) - 0.8deg)) skewX(-0.55deg);
+  }
+}
+
+@keyframes silkFoldRipple {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .tieAnchor {
+    right: 12px;
+    width: clamp(92px, 22vw, 136px);
+    height: clamp(320px, 50vh, 460px);
+    opacity: 0.9;
+  }
+
+  .content {
+    padding-right: clamp(96px, 24vw, 150px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tieAnchor {
+    right: -12px;
+    width: 88px;
+    height: 310px;
+    opacity: 0.82;
+  }
+
+  .content {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tieSwing,
+  .tieSheen,
+  .tieClothWave,
+  .speakerCard {
+    transition: none !important;
+    animation: none !important;
+  }
+}

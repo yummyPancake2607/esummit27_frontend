@@ -21,7 +21,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-// Preserves the dimmed /events scene background's original typography.
 const anybody = Anybody({
   subsets: ["latin"],
   axes: ["wdth"],
@@ -42,7 +41,7 @@ export async function EventDetails({ event }: { event: SummitEvent }) {
     1,
     events.findIndex((item) => item.slug === event.slug) + 1
   );
-  const bayLabel = `BAY ${String(bayIndex).padStart(2, "0")} // ACTIVE`;
+  const bayLabel = `BAY ${String(bayIndex).padStart(2, "0")}`;
   const detailFontClasses = `${spaceGrotesk.variable} ${plusJakartaSans.variable}`;
   const bgFontClasses = `${anybody.variable} ${cuprum.variable}`;
 
@@ -53,7 +52,7 @@ export async function EventDetails({ event }: { event: SummitEvent }) {
       </div>
       <div className={styles.shade} aria-hidden="true" />
 
-      <EventDetailsStage asset={event.asset}>
+      <EventDetailsStage asset={event.asset} title={event.title}>
         <EventDetailsContent event={event} bayLabel={bayLabel} />
       </EventDetailsStage>
 
