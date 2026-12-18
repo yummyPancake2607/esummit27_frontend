@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type TransitionEvent } from "react";
-import Link from "next/link";
 import styles from "./HomePage.module.css";
 import { CursorGlow } from "./CursorGlow";
 import { ESummitLogo } from "./ESummitLogo";
-
-type ShutterState = "closed" | "opening" | "open";
+import { HomeHero, type ShutterState } from "./HomeHero";
 
 // Persists across client-side navigation so returning to Home doesn't re-lock behind the welcome shutter,
 // while resetting automatically on a full page load/refresh.
@@ -97,15 +95,7 @@ export default function HomePage() {
     <>
       <CursorGlow />
       <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
-      <section className={styles.homePlaceholder} data-state={shutterState} aria-labelledby="home-heading" aria-hidden={shutterState !== "open"} inert={shutterState !== "open"}>
-        <p className={styles.eyebrow}>IIIT Nagpur presents</p>
-        <h1 id="home-heading" ref={homeHeading} tabIndex={-1}>E-Summit 2K27</h1>
-        <p>The home page is taking shape. Explore what is already here.</p>
-        <div className={styles.homeLinks}>
-          <Link href="/events">Explore events</Link>
-          <Link href="/about">About the summit</Link>
-        </div>
-      </section>
+      <HomeHero shutterState={shutterState} headingRef={homeHeading} />
 
       {shutterState !== "open" && (
         <div className={styles.shutterStage} data-state={shutterState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>
