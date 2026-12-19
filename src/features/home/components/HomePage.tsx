@@ -5,15 +5,23 @@ import styles from "./HomePage.module.css";
 import { CursorGlow } from "./CursorGlow";
 import { ESummitLogo } from "./ESummitLogo";
 import { HomeHero, type ShutterState } from "./HomeHero";
+import { HomeScrollGears } from "./HomeScrollGears";
+import { ToolboxSection } from "./ToolboxSection";
+import { WorkshopsSection } from "./WorkshopsSection";
 
 // Persists across client-side navigation so returning to Home doesn't re-lock behind the welcome shutter,
 // while resetting automatically on a full page load/refresh.
 let hasEnteredHome = false;
 
-export default function HomePage() {
+interface HomePageProps {
+  eventCount?: number;
+}
+
+export default function HomePage({ eventCount = 8 }: HomePageProps) {
   const [shutterState, setShutterState] = useState<ShutterState>(() =>
     hasEnteredHome ? "open" : "closed"
   );
+  const [isToolboxSpotlight, setIsToolboxSpotlight] = useState(false);
   const shutterAudio = useRef<HTMLAudioElement>(null);
   const homeHeading = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -95,7 +103,14 @@ export default function HomePage() {
     <>
       <CursorGlow />
       <audio ref={shutterAudio} src="/audio/garage-opening.mp3" preload="auto" aria-hidden="true" />
+      <HomeScrollGears shutterState={shutterState} dimmed={isToolboxSpotlight} />
       <HomeHero shutterState={shutterState} headingRef={homeHeading} />
+      <ToolboxSection
+        shutterState={shutterState}
+        eventCount={eventCount}
+        onSpotlightChange={setIsToolboxSpotlight}
+      />
+      <WorkshopsSection shutterState={shutterState} />
 
       {shutterState !== "open" && (
         <div className={styles.shutterStage} data-state={shutterState} role="dialog" aria-modal="true" aria-label="Welcome to E-Summit 2K27" onKeyDown={keepFocusInIntro}>

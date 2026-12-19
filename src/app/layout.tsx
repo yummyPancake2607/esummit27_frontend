@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Anybody, Archivo_Black, Cuprum } from "next/font/google";
+import { Anton, Anybody, Archivo_Black, Cuprum, Playfair_Display } from "next/font/google";
 import { RouteShutter } from "@/components/layout/RouteShutter";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -33,6 +33,13 @@ const cuprum = Cuprum({
   display: "swap",
 });
 
+const playfairDisplay = Playfair_Display({
+  weight: ["400", "600"],
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
   title: site.name,
@@ -46,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable}`}
+      className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable} ${playfairDisplay.variable}`}
     >
       <body>
         <RouteShutter />
