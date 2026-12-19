@@ -4,18 +4,44 @@
   min-height: 100svh;
   width: 100%;
   flex-direction: column;
-  overflow: hidden;
-  background: linear-gradient(180deg, #000000 0%, #26282a 100%);
+  overflow-x: clip;
+  overflow-y: hidden;
+  background: linear-gradient(180deg, #000000 0%, #1c1e20 75%, #0c0d0e 100%);
   color: #ffffff;
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 800ms ease 800ms,
-    transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms;
 }
 
-.hero[data-state="opening"],
-.hero[data-state="open"] {
+.heroBackdrop {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  background:
+    radial-gradient(52% 48% at 22% 38%, rgba(182, 95, 60, 0.14) 0%, transparent 72%),
+    radial-gradient(45% 45% at 78% 68%, rgba(50, 107, 104, 0.14) 0%, transparent 72%),
+    radial-gradient(38% 36% at 58% 22%, rgba(242, 181, 68, 0.08) 0%, transparent 72%);
+  background-size: 130% 130%;
+  transform: translate3d(0, var(--hero-bg-shift, 0px), 0);
+  will-change: transform, background-position;
+  animation: heroBgDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes heroBgDrift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 50% 0%;
+    opacity: 0.78;
+  }
+  50% {
+    background-position: 12% 10%, 88% 82%, 62% 16%;
+    opacity: 1;
+  }
+  100% {
+    background-position: -8% 18%, 94% 90%, 42% 8%;
+    opacity: 0.85;
+  }
+}
+
+.hero[data-state="opening"] .heroMain,
+.hero[data-state="open"] .heroMain {
   opacity: 1;
   transform: translateY(0);
 }
@@ -164,6 +190,11 @@
   flex: 1;
   align-items: center;
   padding: clamp(5.5rem, 12svh, 9rem) clamp(1.25rem, 4.86vw, 5.25rem) clamp(2.5rem, 6svh, 5rem);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms ease 800ms,
+    transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms;
 }
 
 .heroColumn {
@@ -257,8 +288,7 @@
     0 100%,
     0 12px
   );
-  transform: rotate(0deg);
-  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
+  transform: rotate(-3.17deg);
 }
 
 .tealStripesLeft,
@@ -313,8 +343,7 @@
     0 calc(100% - 11px),
     0 11px
   );
-  transform: rotate(0deg);
-  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
+  transform: rotate(1.59deg);
 }
 
 .goldInnerFrame {
@@ -336,27 +365,16 @@
 
 .goldSheen {
   position: absolute;
-  inset: -20% -60%;
+  inset: 0;
   background: linear-gradient(
     108deg,
     transparent 34%,
     rgba(255, 250, 226, 0.14) 44%,
-    rgba(255, 252, 236, 0.56) 50%,
+    rgba(255, 252, 236, 0.34) 50%,
     rgba(255, 244, 200, 0.14) 56%,
     transparent 66%
   );
-  transform: translateX(-55%);
-  animation: metalSheen 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
-}
-
-@keyframes metalSheen {
-  0%, 62% {
-    transform: translateX(-58%);
-  }
-  100% {
-    transform: translateX(58%);
-  }
 }
 
 .rivet {
@@ -399,28 +417,6 @@
 .hero[data-state="opening"] .ribbonGold,
 .hero[data-state="open"] .ribbonGold {
   transform: rotate(1.59deg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .editionBadge:hover .ribbonTeal {
-    transform: rotate(-3.9deg) scale(1.015);
-    transition-delay: 0ms;
-    transition-duration: 320ms;
-  }
-
-  .editionBadge:hover .ribbonGold {
-    transform: rotate(2.15deg) scale(1.012);
-    transition-delay: 0ms;
-    transition-duration: 320ms;
-  }
-
-  .editionBadge:hover .garageHousing {
-    box-shadow:
-      inset 0 2px 12px rgba(0, 0, 0, 0.94),
-      inset 0 -1px 0 rgba(255, 196, 108, 0.5),
-      0 0 28px rgba(241, 69, 0, 0.45),
-      0 8px 22px rgba(0, 0, 0, 0.75);
-  }
 }
 
 .editionText {
@@ -496,63 +492,6 @@
   opacity: 0.78;
 }
 
-.garageSparks {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.spark {
-  position: absolute;
-  bottom: 2px;
-  width: 2.5px;
-  height: 2.5px;
-  border-radius: 50%;
-  background: #ffd166;
-  box-shadow: 0 0 6px 1px #f14500;
-  opacity: 0;
-  animation: sparkRise 2.4s ease-out infinite;
-}
-
-.spark:nth-child(1) {
-  left: 18%;
-  animation-delay: 0.1s;
-  animation-duration: 2.1s;
-}
-
-.spark:nth-child(2) {
-  left: 44%;
-  animation-delay: 0.9s;
-  animation-duration: 2.6s;
-}
-
-.spark:nth-child(3) {
-  left: 70%;
-  animation-delay: 1.5s;
-  animation-duration: 2.2s;
-}
-
-.spark:nth-child(4) {
-  left: 86%;
-  animation-delay: 0.5s;
-  animation-duration: 2.8s;
-}
-
-@keyframes sparkRise {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.7);
-  }
-  18% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(10px, -28px) scale(0.2);
-  }
-}
-
 .garageGlow {
   position: absolute;
   inset: 0;
@@ -563,22 +502,10 @@
   font-weight: 700;
   font-style: italic;
   letter-spacing: 0.05em;
-  color: rgba(241, 69, 0, 0.55);
+  color: rgba(241, 69, 0, 0.65);
   filter: blur(8px);
-  animation: forgePulse 3.2s ease-in-out infinite;
   pointer-events: none;
   user-select: none;
-}
-
-@keyframes forgePulse {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.02);
-  }
 }
 
 .garageWord {
@@ -600,65 +527,6 @@
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
 }
 
-.gearsCluster {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 4;
-  width: clamp(19rem, min(60vw, 52svh), 28rem);
-  aspect-ratio: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.goldGear {
-  position: absolute;
-  top: 25%;
-  left: 28%;
-  z-index: 5;
-  width: 24%;
-  aspect-ratio: 1;
-  opacity: 0.75;
-  transform: scaleY(-1);
-  will-change: transform;
-  animation: spinGoldGear 16s linear infinite;
-  pointer-events: none;
-  user-select: none;
-}
-
-.largeGear {
-  position: absolute;
-  right: -34%;
-  bottom: -34%;
-  z-index: 4;
-  width: 100%;
-  aspect-ratio: 1;
-  opacity: 0.4;
-  transform: rotate(116.54deg);
-  will-change: transform;
-  animation: spinLargeGear 42s linear infinite;
-  pointer-events: none;
-  user-select: none;
-}
-
-@keyframes spinGoldGear {
-  from {
-    transform: scaleY(-1) rotate(0deg);
-  }
-  to {
-    transform: scaleY(-1) rotate(-360deg);
-  }
-}
-
-@keyframes spinLargeGear {
-  from {
-    transform: rotate(116.54deg);
-  }
-  to {
-    transform: rotate(476.54deg);
-  }
-}
-
 @media (min-width: 768px) {
   .desktopNav {
     display: block;
@@ -674,40 +542,18 @@
     padding-top: clamp(6.25rem, 13svh, 9.5rem);
     padding-bottom: clamp(2.5rem, 6svh, 5rem);
   }
-
-  .gearsCluster {
-    width: clamp(34rem, min(66vw, 102svh), 72rem);
-  }
-
-  .goldGear {
-    opacity: 1;
-  }
-
-  .largeGear {
-    opacity: 1;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero,
+  .heroMain,
   .heroWordmark,
   .heroYear,
-  .editionBadge,
-  .ribbonTeal,
-  .ribbonGold {
+  .editionBadge {
     transition: none;
   }
 
-  .goldGear,
-  .largeGear,
-  .goldSheen,
-  .spark,
-  .garageGlow {
+  .heroBackdrop {
     animation: none;
-  }
-
-  .goldSheen,
-  .spark {
-    display: none;
+    transform: none;
   }
 }

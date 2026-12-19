@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import styles from "./HomeHero.module.css";
 
@@ -12,14 +12,51 @@ interface HomeHeroProps {
 }
 
 export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function updateScrollMotion() {
+      frame = 0;
+      if (!hero) return;
+      if (motionQuery.matches) {
+        hero.style.setProperty("--hero-bg-shift", "0px");
+        return;
+      }
+      const scrollY = Math.max(0, window.scrollY);
+      hero.style.setProperty("--hero-bg-shift", `${Math.min(scrollY * 0.14, 120).toFixed(2)}px`);
+    }
+
+    function handleScroll() {
+      if (!frame) frame = requestAnimationFrame(updateScrollMotion);
+    }
+
+    updateScrollMotion();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    motionQuery.addEventListener("change", updateScrollMotion);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      motionQuery.removeEventListener("change", updateScrollMotion);
+    };
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       className={styles.hero}
       data-state={shutterState}
       aria-labelledby="home-heading"
       aria-hidden={shutterState !== "open"}
       inert={shutterState !== "open"}
     >
+      <div className={styles.heroBackdrop} aria-hidden="true" />
       <div id="hero-content" className={styles.heroMain}>
         <div className={styles.heroColumn}>
           <h1 id="home-heading" ref={headingRef} tabIndex={-1} className="sr-only">
@@ -60,12 +97,6 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
             <p className={styles.editionText}>
               <span className={styles.editionWord}>The</span>
               <span className={styles.garageHousing}>
-                <span className={styles.garageSparks}>
-                  <i className={styles.spark} />
-                  <i className={styles.spark} />
-                  <i className={styles.spark} />
-                  <i className={styles.spark} />
-                </span>
                 <span className={styles.garageGlow} aria-hidden="true">
                   GARAGE
                 </span>
@@ -74,30 +105,6 @@ export function HomeHero({ shutterState = "open", headingRef }: HomeHeroProps) {
               <span className={styles.editionWord}>edition</span>
             </p>
           </div>
-        </div>
-      </div>
-
-      <div className={styles.gearsCluster} aria-hidden="true">
-        <div className={styles.goldGear}>
-          <Image
-            src="/images/homepage/hero-gear-gold.png"
-            alt=""
-            width={1024}
-            height={1024}
-            priority
-            className={styles.wordmarkImage}
-          />
-        </div>
-
-        <div className={styles.largeGear}>
-          <Image
-            src="/images/homepage/hero-gear-large.png"
-            alt=""
-            width={2160}
-            height={2160}
-            priority
-            className={styles.wordmarkImage}
-          />
         </div>
       </div>
     </section>
