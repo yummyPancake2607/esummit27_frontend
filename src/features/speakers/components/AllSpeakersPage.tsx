@@ -21,13 +21,16 @@ export function AllSpeakersPage({ speakers }: { speakers: Speaker[] }) {
 
       <div className={styles.allSection}>
         <div className={styles.allHeader}>
+          <span className={styles.allEyebrow}>
+            E-SUMMIT IIIT NAGPUR · {String(speakers.length).padStart(2, "0")} SPEAKERS
+          </span>
           <h1 id="all-speakers-heading" className={styles.allTitle}>
             ALL SPEAKERS
           </h1>
         </div>
 
         <ul className={styles.simpleGrid} aria-label="All speakers">
-          {speakers.map((speaker) => (
+          {speakers.map((speaker, index) => (
             <li key={speaker.slug} className={styles.simpleItem}>
               <Link href={`/speakers/${speaker.slug}`} className={styles.simpleCard}>
                 <div className={styles.simplePhotoFrame}>
@@ -35,11 +38,28 @@ export function AllSpeakersPage({ speakers }: { speakers: Speaker[] }) {
                     src={speaker.image}
                     alt={speaker.name}
                     fill
-                    sizes="(max-width: 600px) 44vw, (max-width: 1000px) 28vw, 220px"
+                    sizes="(max-width: 600px) 92vw, (max-width: 960px) 44vw, (max-width: 1120px) 30vw, 290px"
                     className={styles.portrait}
                   />
                 </div>
-                <span className={styles.simpleName}>{speaker.name}</span>
+
+                <div className={styles.simpleCardBody}>
+                  <div className={styles.simpleMetaRow}>
+                    <span className={styles.simpleIndex}>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.simpleDivisionTag}>{speaker.tag}</span>
+                  </div>
+
+                  <h2 className={styles.simpleName}>{speaker.name}</h2>
+                  <p className={styles.simpleRole}>{speaker.role}</p>
+                  <p className={styles.simpleCompany}>{speaker.company}</p>
+
+                  <div className={styles.simpleCardFooter} aria-hidden="true">
+                    <span>View profile</span>
+                    <span className={styles.simpleCardArrow}>→</span>
+                  </div>
+                </div>
               </Link>
             </li>
           ))}

@@ -3,7 +3,14 @@
 }
 
 :global(body):has(.page) > :global(.site-footer) {
-  display: none;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgb(243 234 215 / 0.12);
+  background: rgb(11 12 14 / 0.9);
+  color: rgb(243 234 215 / 0.72);
+  padding: 16px 24px;
+  font-size: 0.875rem;
+  backdrop-filter: blur(6px);
 }
 
 :global(main):has(> .page) {
@@ -443,6 +450,7 @@
 }
 
 .speakerName {
+  display: block;
   margin: 0;
   font-size: clamp(1.18rem, 1.55vw, 1.38rem);
   font-weight: 700;
@@ -491,7 +499,7 @@
   transform: translateX(4px);
 }
 
-/* ================= SEPARATE /speakers/all PAGE (SIMPLE PICS & NAMES) ================= */
+/* ================= SEPARATE /speakers PAGE (SLEEK DIVISION CARDS) ================= */
 .allSection {
   position: relative;
   z-index: 10;
@@ -503,8 +511,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 8px;
   margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.allEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e6a94e;
 }
 
 .simpleGrid {
@@ -513,7 +529,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 36px) clamp(18px, 2.2vw, 28px);
+  gap: clamp(20px, 2.4vw, 28px);
 }
 
 .simpleItem {
@@ -524,36 +540,129 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  background: linear-gradient(180deg, rgb(22 24 27 / 0.94) 0%, rgb(12 13 16 / 0.98) 100%);
+  border: 1px solid rgb(243 234 215 / 0.14);
+  box-shadow: 0 14px 32px rgb(0 0 0 / 0.45);
   text-decoration: none;
   color: #f3ead7;
-  transition: transform 180ms ease;
+  overflow: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .simpleCard:hover {
   transform: translateY(-4px);
+  border-color: rgb(230 169 78 / 0.6);
+  box-shadow: 0 20px 38px rgb(0 0 0 / 0.62);
 }
 
 .simpleCard:focus-visible {
   outline: 2px solid #e6a94e;
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
 
 .simplePhotoFrame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #e9dfc9;
-  border: 3px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
+  background: #1a1c20;
+  border-bottom: 1px solid rgb(243 234 215 / 0.12);
   overflow: hidden;
 }
 
+.simpleCard:hover .portrait {
+  transform: scale(1.04);
+}
+
+.simpleCardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+}
+
+.simpleMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.simpleIndex {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgb(243 234 215 / 0.48);
+}
+
+.simpleDivisionTag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgb(230 169 78 / 0.38);
+  background: rgb(230 169 78 / 0.1);
+  color: #e6a94e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .simpleName {
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.3;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: #f3ead7;
+}
+
+.simpleRole {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(243 234 215 / 0.76);
+}
+
+.simpleCompany {
+  margin: 2px 0 14px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgb(243 234 215 / 0.54);
+}
+
+.simpleCardFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(243 234 215 / 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 234 215 / 0.62);
+  transition: color 180ms ease;
+}
+
+.simpleCard:hover .simpleCardFooter {
+  color: #e6a94e;
+}
+
+.simpleCardArrow {
+  display: inline-block;
+  font-size: 13px;
+  transition: transform 180ms ease;
+}
+
+.simpleCard:hover .simpleCardArrow {
+  transform: translateX(4px);
 }
 
 /* ================= HIGHLIGHTED POSTCARD SPOTLIGHT ================= */
@@ -1059,7 +1168,9 @@
   .aboutTriggerArrow,
   .navButton,
   .closeButton,
-  .simpleCard {
+  .simpleCard,
+  .simpleCardFooter,
+  .simpleCardArrow {
     transition: none !important;
     animation: none !important;
   }

@@ -3,7 +3,7 @@
 import { Roboto_Slab } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import type { Speaker } from "../data/speakers";
 import { HangingTie } from "./HangingTie";
 import type { ShutterState } from "@/features/home/components/HomeHero";
@@ -40,8 +40,13 @@ export default function SpeakersPage({
 }) {
   const [flowIndex, setFlowIndex] = useState(0);
   const [isHoveringCard, setIsHoveringCard] = useState(false);
+  const [isFocusWithinStage, setIsFocusWithinStage] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const total = speakers.length;
   const currentSpeaker = speakers[flowIndex] ?? speakers[0];
@@ -51,7 +56,12 @@ export default function SpeakersPage({
     : -1;
   const activeSpeaker = selectedIndex >= 0 ? speakers[selectedIndex] : null;
 
-  const isFlowActive = shutterState === "open" && !activeSpeaker && !isHoveringCard && total > 1;
+  const isFlowActive =
+    shutterState === "open" &&
+    !activeSpeaker &&
+    !isHoveringCard &&
+    !isFocusWithinStage &&
+    total > 1;
 
   useEffect(() => {
     if (!isFlowActive) return;
@@ -65,6 +75,8 @@ export default function SpeakersPage({
   }, [isFlowActive, flowIndex, total]);
 
   const openSpotlight = useCallback((slug: string) => {
+    lastTriggerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setSelectedSlug(slug);
     setShowAbout(false);
   }, []);
@@ -72,6 +84,11 @@ export default function SpeakersPage({
   const closeSpotlight = useCallback(() => {
     setSelectedSlug(null);
     setShowAbout(false);
+    const trigger = lastTriggerRef.current;
+    lastTriggerRef.current = null;
+    if (trigger) {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
   }, []);
 
   const navigateSpotlight = useCallback(
@@ -90,6 +107,7 @@ export default function SpeakersPage({
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -98,6 +116,22 @@ export default function SpeakersPage({
         navigateSpotlight(1);
       } else if (event.key === "ArrowLeft") {
         navigateSpotlight(-1);
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -107,6 +141,12 @@ export default function SpeakersPage({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeSpeaker, closeSpotlight, navigateSpotlight]);
+
+  const handleStageBlur = useCallback((event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsFocusWithinStage(false);
+    }
+  }, []);
 
   const activeCardVars = currentSpeaker
     ? ({
@@ -153,7 +193,11 @@ export default function SpeakersPage({
         </div>
 
         {currentSpeaker && (
-          <div className={styles.flowStage}>
+          <div
+            className={styles.flowStage}
+            onFocus={() => setIsFocusWithinStage(true)}
+            onBlur={handleStageBlur}
+          >
             <div
               className={styles.flowCardSlot}
               onMouseEnter={() => setIsHoveringCard(true)}
@@ -191,7 +235,7 @@ export default function SpeakersPage({
                   <div className={styles.postcardDivider} aria-hidden="true" />
 
                   <div className={styles.postcardBody}>
-                    <h2 className={styles.speakerName}>{currentSpeaker.name}</h2>
+                    <span className={styles.speakerName}>{currentSpeaker.name}</span>
                     <p className={styles.speakerRole}>{currentSpeaker.role}</p>
                     <p className={styles.speakerCompany}>{currentSpeaker.company}</p>
                   </div>
@@ -199,15 +243,14 @@ export default function SpeakersPage({
               </button>
             </div>
 
-            <div className={styles.dotRail} role="tablist" aria-label="Choose speaker">
+            <div className={styles.dotRail} role="group" aria-label="Choose speaker">
               {speakers.map((speaker, idx) => {
                 const active = idx === flowIndex;
                 return (
                   <button
                     key={speaker.slug}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     aria-label={`Show ${speaker.name}`}
                     title={speaker.name}
                     onClick={() => setFlowIndex(idx)}
@@ -227,6 +270,7 @@ export default function SpeakersPage({
           onClick={closeSpotlight}
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="spotlight-speaker-name"
@@ -238,6 +282,7 @@ export default function SpeakersPage({
 
             <div className={styles.spotlightCard}>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={closeSpotlight}
                 className={styles.closeButton}

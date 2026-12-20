@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import styles from "./SpeakersPage.module.css";
 
 const VIEW_W = 220;
@@ -32,6 +32,14 @@ function buildTiePath(bendMid: number, bendLow: number, bendTip: number) {
 const REST_PATH = buildTiePath(0, 0, 0);
 
 export function HangingTie() {
+  const uid = useId().replace(/:/g, "");
+  const clipId = `${uid}-clip`;
+  const stripesId = `${uid}-stripes`;
+  const weaveId = `${uid}-weave`;
+  const shadeId = `${uid}-shade`;
+  const verticalDepthId = `${uid}-vertical-depth`;
+  const glazeGradId = `${uid}-glaze-grad`;
+
   const swingRef = useRef<HTMLDivElement | null>(null);
   const clipPathRef = useRef<SVGPathElement | null>(null);
   const strokePathRef = useRef<SVGPathElement | null>(null);
@@ -198,13 +206,13 @@ export function HangingTie() {
           fill="none"
         >
           <defs>
-            <clipPath id="tie-silhouette-clip">
+            <clipPath id={clipId}>
               <path ref={clipPathRef} d={REST_PATH} />
             </clipPath>
 
             {/* Diagonal woven silk twill regimental stripes */}
             <pattern
-              id="tie-stripes"
+              id={stripesId}
               width="160"
               height="160"
               patternUnits="userSpaceOnUse"
@@ -221,7 +229,7 @@ export function HangingTie() {
 
             {/* Micro silk weave texture */}
             <pattern
-              id="tie-weave"
+              id={weaveId}
               width="6"
               height="6"
               patternUnits="userSpaceOnUse"
@@ -232,7 +240,7 @@ export function HangingTie() {
             </pattern>
 
             {/* Cylindrical fabric fold shading */}
-            <linearGradient id="tie-shade" x1="0" y1="0" x2="1" y2="0">
+            <linearGradient id={shadeId} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#050304" stopOpacity="0.46" />
               <stop offset="22%" stopColor="#ffffff" stopOpacity="0.08" />
               <stop offset="52%" stopColor="#ffffff" stopOpacity="0.02" />
@@ -240,7 +248,7 @@ export function HangingTie() {
               <stop offset="100%" stopColor="#000000" stopOpacity="0.5" />
             </linearGradient>
 
-            <linearGradient id="tie-vertical-depth" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={verticalDepthId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#000000" stopOpacity="0.36" />
               <stop offset="20%" stopColor="#000000" stopOpacity="0.04" />
               <stop offset="86%" stopColor="#000000" stopOpacity="0.08" />
@@ -248,7 +256,7 @@ export function HangingTie() {
             </linearGradient>
 
             {/* Soft satin glaze gradient for the first hover */}
-            <linearGradient id="tie-glaze-grad" x1="0" y1="0" x2="1" y2="0.45">
+            <linearGradient id={glazeGradId} x1="0" y1="0" x2="1" y2="0.45">
               <stop offset="0%" stopColor="#fff8f0" stopOpacity="0" />
               <stop offset="40%" stopColor="#fff8f0" stopOpacity="0.18" />
               <stop offset="50%" stopColor="#ffffff" stopOpacity="0.28" />
@@ -257,18 +265,18 @@ export function HangingTie() {
             </linearGradient>
           </defs>
 
-          <g clipPath="url(#tie-silhouette-clip)">
-            <rect width={VIEW_W} height={VIEW_H} fill="url(#tie-stripes)" />
-            <rect width={VIEW_W} height={VIEW_H} fill="url(#tie-weave)" />
-            <rect width={VIEW_W} height={VIEW_H} fill="url(#tie-shade)" />
-            <rect width={VIEW_W} height={VIEW_H} fill="url(#tie-vertical-depth)" />
+          <g clipPath={`url(#${clipId})`}>
+            <rect width={VIEW_W} height={VIEW_H} fill={`url(#${stripesId})`} />
+            <rect width={VIEW_W} height={VIEW_H} fill={`url(#${weaveId})`} />
+            <rect width={VIEW_W} height={VIEW_H} fill={`url(#${shadeId})`} />
+            <rect width={VIEW_W} height={VIEW_H} fill={`url(#${verticalDepthId})`} />
             <rect
               ref={glazeRectRef}
               x={-VIEW_W}
               y={-40}
               width={VIEW_W * 1.4}
               height={VIEW_H + 80}
-              fill="url(#tie-glaze-grad)"
+              fill={`url(#${glazeGradId})`}
               className={styles.tieGlazeSvg}
             />
           </g>
