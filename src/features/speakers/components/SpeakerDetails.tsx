@@ -45,13 +45,6 @@ export function SpeakerDetails({
           <article className={styles.spotlightCard}>
             <div className={styles.spotlightGrid}>
               <div className={styles.spotlightMedia}>
-                <div className={styles.spotlightStampRow}>
-                  <span className={styles.stampIndex}>
-                    SPEAKER {num} / {totalStr}
-                  </span>
-                  <span className={styles.stampTag}>{speaker.tag}</span>
-                </div>
-
                 <div className={styles.spotlightPhotoFrame}>
                   {speaker.image ? (
                     <Image

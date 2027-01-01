@@ -29,7 +29,7 @@ export function SpeakerProfileModal({ speaker, onClose }: { speaker: Speaker; on
     <div className={styles.panel}>
       <button autoFocus type="button" className={styles.close} onClick={onClose} aria-label="Close speaker profile"><X size={20} /></button>
       <div className={styles.photo}>{speaker.image && <Image src={speaker.image} alt={speaker.name} fill sizes="(max-width: 700px) 90vw, 360px" className={styles.portrait} />}</div>
-      <div className={styles.copy}><span className={styles.eyebrow}>{speaker.tag} / IIIT NAGPUR</span><h2 id="speaker-profile-title">{speaker.name}</h2><p className={styles.role}>{speaker.company}</p>{speaker.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link href={`/speakers/${speaker.slug}`} onClick={onClose}>View full profile ↗</Link></div>
+      <div className={styles.copy}><span className={styles.eyebrow}>E-SUMMIT ’27 / IIIT NAGPUR</span><h2 id="speaker-profile-title">{speaker.name}</h2><p className={styles.role}>{speaker.company}</p>{speaker.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link href={`/speakers/${speaker.slug}`} onClick={onClose}>View full profile ↗</Link></div>
     </div>
   </motion.dialog>;
 }

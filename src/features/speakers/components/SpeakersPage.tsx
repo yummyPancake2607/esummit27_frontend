@@ -227,12 +227,6 @@ export default function SpeakersPage({
               {nextSpeaker && (
                 <div className={styles.flowDeckPeek} aria-hidden="true">
                   <div className={styles.postcard}>
-                    <div className={styles.postcardMeta}>
-                      <span className={styles.stampIndex}>
-                        NO. {formatIndex((flowIndex + 1) % total)}
-                      </span>
-                      <span className={styles.stampTag}>{nextSpeaker.tag}</span>
-                    </div>
                     <div className={styles.photoFrame}>
                       {nextSpeaker.image && (
                         <Image
@@ -277,11 +271,6 @@ export default function SpeakersPage({
                     <span className={styles.postcardTape} aria-hidden="true" />
 
                     <div className={styles.postcard} data-forge-glaze="true">
-                      <div className={styles.postcardMeta}>
-                        <span className={styles.stampIndex}>NO. {formatIndex(flowIndex)}</span>
-                        <span className={styles.stampTag}>{currentSpeaker.tag}</span>
-                      </div>
-
                       <div className={styles.photoFrame} data-photo-glaze="true">
                         {currentSpeaker.image && (
                           <Image
@@ -386,13 +375,6 @@ export default function SpeakersPage({
 
               <div className={styles.spotlightGrid}>
                 <div className={styles.spotlightMedia}>
-                  <div className={styles.spotlightStampRow}>
-                    <span className={styles.stampIndex}>
-                      SPEAKER {formatIndex(selectedIndex)} / {formatTotal(total)}
-                    </span>
-                    <span className={styles.stampTag}>{activeSpeaker.tag}</span>
-                  </div>
-
                   <div className={styles.spotlightPhotoFrame} data-photo-glaze="true">
                     {activeSpeaker.image && (
                       <Image
