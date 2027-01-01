@@ -166,7 +166,7 @@ export default function SpeakersPage({
         inert={shutterState !== "open"}
       >
         <div className={styles.homeLegacyInner}>
-          <div className={styles.homeLegacyHeader}>
+          <div className={styles.homeLegacyHeader} data-forge-reveal="" data-forge-dir="up">
             <h2 id="speakers-legacy-heading" className={styles.redOutlineHeading}>
               OUR LEGACY
             </h2>
@@ -276,13 +276,13 @@ export default function SpeakersPage({
                     <span className={styles.postcardShadow} aria-hidden="true" />
                     <span className={styles.postcardTape} aria-hidden="true" />
 
-                    <div className={styles.postcard}>
+                    <div className={styles.postcard} data-forge-glaze="true">
                       <div className={styles.postcardMeta}>
                         <span className={styles.stampIndex}>NO. {formatIndex(flowIndex)}</span>
                         <span className={styles.stampTag}>{currentSpeaker.tag}</span>
                       </div>
 
-                      <div className={styles.photoFrame}>
+                      <div className={styles.photoFrame} data-photo-glaze="true">
                         {currentSpeaker.image && (
                           <Image
                             src={currentSpeaker.image}
@@ -393,7 +393,7 @@ export default function SpeakersPage({
                     <span className={styles.stampTag}>{activeSpeaker.tag}</span>
                   </div>
 
-                  <div className={styles.spotlightPhotoFrame}>
+                  <div className={styles.spotlightPhotoFrame} data-photo-glaze="true">
                     {activeSpeaker.image && (
                       <Image
                         src={activeSpeaker.image}

@@ -128,8 +128,8 @@ function ChainringBackground() {
               <g key={i}>
                 <path d={d} fill="black" />
                 <circle
-                  cx={cx1 + 45 * Math.cos(bh)}
-                  cy={cy1 + 45 * Math.sin(bh)}
+                  cx={Number((cx1 + 45 * Math.cos(bh)).toFixed(3))}
+                  cy={Number((cy1 + 45 * Math.sin(bh)).toFixed(3))}
                   r="2.2"
                   fill="black"
                 />
@@ -197,13 +197,14 @@ export function SpeakerWheelCard({
     <div className={compact ? styles.cardWrap : styles.cardWrapClassic}>
       <div
         className={`${styles.card} ${compact ? styles.cardCompact : styles.cardClassic}`}
+        data-forge-surface
         data-popout={allowSideOverflow ? "true" : undefined}
         data-silhouette={silhouette ? "true" : undefined}
       >
         {compact ? (
           <>
             {/* Clipped card slab with studio lighting & figure-8 chainring background */}
-            <div className={styles.cardSurface} aria-hidden="true">
+            <div className={styles.cardSurface} data-photo-glaze="true" aria-hidden="true">
               <div className={styles.patternLayer}>
                 <ChainringBackground />
               </div>

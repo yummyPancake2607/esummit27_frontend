@@ -112,6 +112,9 @@ export default function AboutPage() {
                 key={pillar.id}
                 className={styles.posterCard}
                 data-tilt={idx === 0 ? "left" : idx === 2 ? "right" : "center"}
+                data-forge-reveal=""
+                data-forge-dir={idx === 0 ? "left" : idx === 2 ? "right" : "up"}
+                data-forge-glaze="true"
               >
                 <span className={styles.posterPin} aria-hidden="true" />
                 <div className={styles.posterHeader}>
@@ -132,8 +135,14 @@ export default function AboutPage() {
           </h2>
 
           <div className={styles.toolkitGrid}>
-            {toolkitItems.map((item) => (
-              <article key={item.number} className={styles.toolkitBox}>
+            {toolkitItems.map((item, idx) => (
+              <article
+                key={item.number}
+                className={styles.toolkitBox}
+                data-forge-reveal=""
+                data-forge-dir={idx % 2 === 0 ? "left" : "right"}
+                data-forge-glaze="true"
+              >
                 <div className={styles.toolkitLid}>
                   <span className={styles.toolkitNumber}>{item.number}</span>
                   <span className={styles.toolkitLatch} aria-hidden="true" />
@@ -158,7 +167,7 @@ export default function AboutPage() {
             E-SUMMIT THROUGH THE YEARS
           </h2>
 
-          <div className={styles.wheelStage}>
+          <div className={styles.wheelStage} data-forge-reveal="" data-forge-dir="up">
             <div className={styles.wheelWrap}>
               <div className={styles.wheelSpinner}>
                 <Image
@@ -204,7 +213,13 @@ export default function AboutPage() {
 
           <div className={styles.numbersGrid}>
             {stats.map((stat) => (
-              <div key={stat.label} className={styles.statCard}>
+              <div
+                key={stat.label}
+                className={styles.statCard}
+                data-forge-reveal=""
+                data-forge-dir="snap"
+                data-forge-glaze="true"
+              >
                 <p className={styles.statValue}>{stat.value}</p>
                 <p className={styles.statLabel}>{stat.label}</p>
               </div>

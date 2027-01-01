@@ -23,6 +23,7 @@ export interface Workshop {
   hosts?: WorkshopHost[];
   prizePool?: string;
   registrationFee?: string;
+  teamSize?: string;
   summary: string;
   introduction: string[];
   sections: { heading: string; items: string[] }[];
@@ -209,6 +210,67 @@ export const workshops: Workshop[] = [
       text: "See live demonstrations of automated AI content workflows on real pages, get a starting monetisation plan, and receive a certificate from the speakers.",
     },
     audience: "Open to students of every branch and year.",
+  },
+  {
+    slug: "iot-bootcamp",
+    title: "Build It Live: IoT Bootcamp – powered by Arc Labs",
+    shortTitle: "Build It Live: IoT Bootcamp",
+    category: "IoT & Embedded Systems",
+    containerAsset: "/images/events/container-nagpur-startup.png",
+    date: "30th Jan 2027",
+    startDate: "2027-01-30",
+    time: "30th Jan – 10:00 AM to 4:00 PM",
+    venue: "IIIT Nagpur",
+    format: "6-hour hands-on hardware & cloud IoT bootcamp",
+    theme: "From Sensor to Cloud — ESP8266/ESP32, Wi-Fi & MQTT",
+    speaker: "Arc Labs Trainer",
+    teamSize: "5 students per kit",
+    summary: "Take an ESP8266/ESP32 hardware kit from zero to a live cloud-connected IoT device—build 3 mini projects and 2 major projects with sensors, Wi-Fi, and MQTT.",
+    introduction: [
+      "A hands-on bootcamp powered by Arc Labs that takes you from the basics of the Internet of Things to a working device. You will read real sensor data, control the device over Wi-Fi, and see your data live on a cloud dashboard. No earlier hardware experience is needed.",
+      "Roughly 80% of the session is build-led at the bench and keyboard. You build one continuous IoT device step by step across the day, so every module connects directly to the final cloud-connected demonstration.",
+    ],
+    sections: [
+      {
+        heading: "What you will do",
+        items: [
+          "IoT Basics & Setup: Learn the four layers of IoT (device, connectivity, cloud, application), explore the ESP8266 / ESP32 board, set up Arduino IDE, and control an LED.",
+          "Sensing the Environment: Connect the DHT11 sensor to read live temperature and humidity and monitor readings on the Serial Monitor.",
+          "Wi-Fi & Web Control: Connect your board to Wi-Fi, find its IP address, and build a small web server to monitor and control the device from a browser.",
+          "Cloud & Dashboard: Learn MQTT publish/subscribe, stream sensor data and control the LED over MQTT, and display live readings on a ThingSpeak dashboard.",
+          "Final Build & Demo: Tackle a real-world problem statement from the trainer, combining sensing, Wi-Fi, and cloud into one working team device.",
+        ],
+      },
+      {
+        heading: "What is in the kit (5 students per kit)",
+        items: [
+          "ESP8266 or ESP32 development board with USB cable",
+          "DHT11 temperature & humidity, ultrasonic, infrared, and fire sensors",
+          "LED, relay module, breadboard, jumper wires, and resistors",
+        ],
+      },
+      {
+        heading: "What to bring & prerequisites",
+        items: [
+          "A charged laptop with admin rights (at least one per team) and its charger",
+          "Arduino IDE installed on the laptop before the workshop",
+          "Basic programming familiarity (variables, loops, functions) in any language",
+        ],
+      },
+      {
+        heading: "Takeaways & kit rules",
+        items: [
+          "Working code, slides, study material, and hands-on experience across 3 mini projects and 2 major projects.",
+          "Soft copy of the participation certificate from Arc Labs for every participant, plus excellence certificates for standout teams.",
+          "Kit Policy & Safety: All kits are property of Arc Labs and must be returned complete after the workshop. Student builds run strictly on USB/5V low-voltage—no 230 V mains connections.",
+        ],
+      },
+    ],
+    highlight: {
+      heading: "3 mini projects & 2 major projects — from sensor to cloud",
+      text: "Every team works hands-on with an Arc Labs hardware kit (5 students per kit) to take live sensor telemetry over Wi-Fi and MQTT onto a real-time ThingSpeak cloud dashboard.",
+    },
+    audience: "Open to students, coders, and makers across all branches—no prior hardware or electronics experience needed.",
   },
 ];
 

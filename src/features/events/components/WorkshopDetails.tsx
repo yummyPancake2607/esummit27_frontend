@@ -33,7 +33,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
     >
       <div className={`${styles.surface} ${styles.steelCutCards}`}>
         <div className={styles.detailGrid}>
-          <div className={styles.mainColumn}>
+          <div className={styles.mainColumn} data-forge-surface>
             <WorkshopIdentity workshop={workshop} compact horizontal />
             <header className={styles.intro}>
               <span className={styles.eyebrow}>
@@ -60,7 +60,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
               </Link>
             </div>
 
-            <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal>
+            <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal data-forge-glaze="true">
               <div className={styles.sectionHeading}>
                 <h2>Key overview</h2>
                 <span>ESSENTIALS</span>
@@ -72,7 +72,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
                 </div>
                 <div>
                   <span>Team size</span>
-                  <strong>Individual</strong>
+                  <strong>{workshop.teamSize ?? "Individual"}</strong>
                 </div>
                 <div>
                   <span>Speaker</span>
@@ -86,12 +86,13 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
             </section>
           </div>
 
-          <div id="workshop-registration" className={styles.registrationColumn}>
+          <div id="workshop-registration" className={styles.registrationColumn} data-forge-surface data-forge-reveal="" data-forge-dir="right">
             <EventRegistration
               facts={[
                 { label: "Date", value: workshop.date },
                 { label: "Venue", value: "IIIT Nagpur" },
                 { label: "Format", value: workshop.format },
+                { label: "Team size", value: workshop.teamSize },
                 { label: "Registration fee", value: workshop.registrationFee },
                 { label: "Speaker", value: speakerLabel },
                 { label: "Prize pool", value: workshop.prizePool },
@@ -101,7 +102,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
         </div>
 
         <div className={styles.sectionsGrid}>
-          <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal>
+          <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal data-forge-glaze="true">
             <h2>About the session</h2>
             {workshop.introduction.map((paragraph) => (
               <p className={styles.bodyCopy} key={paragraph}>
@@ -114,7 +115,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
             <section
               key={section.heading}
               className={`${styles.section} ${styles.sectionBox}`}
-              data-motion-reveal
+              data-motion-reveal data-forge-glaze="true"
             >
               <h2>{section.heading}</h2>
               <ul className={styles.list}>
@@ -126,13 +127,13 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
           ))}
 
           {workshop.highlight && (
-            <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal>
+            <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal data-forge-glaze="true">
               <h2>{workshop.highlight.heading}</h2>
               <p className={styles.bodyCopy}>{workshop.highlight.text}</p>
             </section>
           )}
 
-          <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal>
+          <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal data-forge-glaze="true">
             <h2>Who should attend</h2>
             <p className={styles.bodyCopy}>{workshop.audience}</p>
             {workshop.outcome && <p className={styles.bodyCopy}>{workshop.outcome}</p>}

@@ -92,7 +92,8 @@
 .surface .intro p { font-size: 14px; line-height: 1.55; }
 .leftActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 16px; border: 1px solid var(--ev-border); border-radius: 10px; background: rgba(0, 0, 0, 0.22); }
 .leftMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: #ffffff; flex: 1 1 280px; }
-.infoTablet { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--ev-border); background: var(--ev-card); font-weight: 700; letter-spacing: 0.01em; line-height: 1.25; }
+.infoTablet { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--ev-border); background: var(--ev-card); font-weight: 700; letter-spacing: 0.01em; line-height: 1.25; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease; }
+.infoTablet:hover { transform: translateY(-2px); border-color: #ffffff88; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
 .infoTablet svg { color: var(--ev-subtitle); flex-shrink: 0; }
 .leftActions .primary { min-height: 48px; padding: 12px 24px; font-size: 14.5px; font-weight: 800; }
 .surface .prizesInline { margin-top: auto; padding: 14px 16px; }

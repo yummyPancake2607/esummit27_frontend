@@ -74,9 +74,15 @@ export default function ContactPage() {
         </header>
 
         <section className={styles.contacts} aria-label="Contact the E-Summit team">
-          {contacts.map((contact) => (
-            <article className={styles.card} key={contact.name}>
-              <div className={styles.photoFrame}>
+          {contacts.map((contact, idx) => (
+            <article
+              className={styles.card}
+              key={contact.name}
+              data-forge-reveal=""
+              data-forge-dir={idx % 3 === 0 ? "left" : idx % 3 === 2 ? "right" : "up"}
+              data-forge-glaze="true"
+            >
+              <div className={styles.photoFrame} data-photo-glaze="true">
                 {contact.image ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img

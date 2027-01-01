@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import styles from "./CountdownTimer.module.css";
 
 const TARGET_TIMESTAMP = new Date("2027-01-29T00:00:00+05:30").getTime();
@@ -58,10 +58,10 @@ export function CountdownTimer() {
   return (
     <div className={styles.timerWrap} role="timer" aria-label="Countdown to E-Summit 2027 on 29 January 2027">
       {units.map((unit, index) => (
-        <div key={unit.label} className={styles.unitGroup}>
-          <div className={styles.tile}>
+        <div key={unit.label} className={styles.unitGroup} style={{ "--tile-order": index } as CSSProperties}>
+          <div className={styles.tile} data-forge-surface>
             <span className={styles.tileSplit} aria-hidden="true" />
-            <span className={styles.tileValue}>{unit.value}</span>
+            <span key={unit.value} className={styles.tileValue}>{unit.value}</span>
             <span className={styles.tileLabel}>{unit.label}</span>
           </div>
           {index < units.length - 1 && (

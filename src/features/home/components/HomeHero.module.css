@@ -911,21 +911,140 @@
   animation: garageSignDynamic 4.5s ease-in-out infinite alternate;
 }
 
+/* Subtle toolbox-style orange-gold edge highlight around every letter */
+.heroLogoOutlineGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/images/homepage/hero-esummit-reference.png") center / 100% 100% no-repeat;
+  filter:
+    brightness(0)
+    invert(62%)
+    sepia(88%)
+    saturate(1700%)
+    hue-rotate(356deg)
+    drop-shadow(0.8px 0 0 rgba(255, 152, 74, 0.72))
+    drop-shadow(-0.8px 0 0 rgba(255, 152, 74, 0.72))
+    drop-shadow(0 0.8px 0 rgba(255, 152, 74, 0.72))
+    drop-shadow(0 -0.8px 0 rgba(255, 152, 74, 0.72))
+    drop-shadow(0 0 6px rgba(241, 69, 0, 0.34));
+  transform: scale(1.004);
+  opacity: 0.42;
+  animation: heroRimPulse 3.8s ease-in-out infinite alternate;
+}
+
+.heroLogoOutlineSweep {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: url("/images/homepage/hero-esummit-reference.png");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("/images/homepage/hero-esummit-reference.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  transform: scale(1.008);
+  filter: blur(1.5px);
+  opacity: 0.42;
+}
+
+.heroOutlineBeam {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(255, 138, 48, 0.6) 324deg,
+    rgba(255, 240, 200, 0.82) 344deg,
+    transparent 360deg
+  );
+  animation: heroBoundarySweepSpin 5.8s linear infinite;
+}
+
+.heroLogoSheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url("/images/homepage/hero-esummit-reference.png");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("/images/homepage/hero-esummit-reference.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.heroLogoSheen::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 232, 186, 0.34) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 64%
+  );
+  transform: translate3d(-135%, 0, 0);
+  animation: heroChromeGlaze 5.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+}
+
+.heroEmberCanvas {
+  position: absolute;
+  inset: -12% -4%;
+  width: 108%;
+  height: 124%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+@keyframes heroRimPulse {
+  0% { opacity: 0.32; }
+  100% { opacity: 0.54; }
+}
+
+@keyframes heroBoundarySweepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heroChromeGlaze {
+  0%, 58% {
+    transform: translate3d(-135%, 0, 0);
+  }
+  100% {
+    transform: translate3d(135%, 0, 0);
+  }
+}
+
 @keyframes garageSignDynamic {
   0% {
-    filter: drop-shadow(0 0 12px rgba(241, 69, 0, 0.22)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 0 6px rgba(241, 69, 0, 0.12)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.68));
     transform: translateY(0);
   }
   50% {
-    filter: drop-shadow(0 0 22px rgba(255, 118, 42, 0.42)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 0 11px rgba(255, 118, 42, 0.22)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.74));
     transform: translateY(-2px);
   }
   100% {
-    filter: drop-shadow(0 0 16px rgba(217, 38, 38, 0.36)) drop-shadow(0 16px 30px rgba(0, 0, 0, 0.68));
+    filter: drop-shadow(0 0 8px rgba(217, 38, 38, 0.16)) drop-shadow(0 16px 30px rgba(0, 0, 0, 0.7));
     transform: translateY(0);
   }
 }
-.heroArtwork { display: block; width: 100%; height: auto; object-fit: fill; }
+.heroArtwork { position: relative; z-index: 2; display: block; width: 100%; height: auto; object-fit: fill; }
+.hero[data-state="open"] .heroArtwork {
+  animation: garageIdentityReveal 1100ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes garageIdentityReveal {
+  from { opacity: 0; translate: 0 28px; scale: .965; filter: blur(5px); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
 @media (min-width: 800px) {
   .heroColumn { width: min(610px, 60vw); }
   .heroArtwork { height: clamp(190px, 20vw, 230px); }

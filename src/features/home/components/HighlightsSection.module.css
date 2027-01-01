@@ -61,19 +61,77 @@
   color: rgba(255, 196, 155, 0.78);
 }
 
-.videoFrame {
+.videoFrameShell {
   position: relative;
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
+  border-radius: 18px;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+}
+
+.videoFrameShell:hover {
+  transform: translateY(-4px);
+}
+
+.frameBoundaryTrace {
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 3;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 140, 66, 0.45) 0deg,
+    rgba(255, 140, 66, 0.25) 265deg,
+    rgba(255, 148, 56, 0.92) 315deg,
+    rgba(255, 246, 214, 0.98) 340deg,
+    rgba(255, 140, 66, 0.45) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: highlightsBorderSpin 5s linear infinite;
+}
+
+.videoFrameShell:hover .frameBoundaryTrace {
+  animation-duration: 2.6s;
+  filter: drop-shadow(0 0 10px rgba(255, 140, 66, 0.9));
+}
+
+@keyframes highlightsBorderSpin {
+  0% { filter: hue-rotate(0deg) drop-shadow(0 0 6px rgba(241, 69, 0, 0.55)); }
+  50% { filter: hue-rotate(6deg) drop-shadow(0 0 12px rgba(255, 168, 76, 0.78)); }
+  100% { filter: hue-rotate(0deg) drop-shadow(0 0 6px rgba(241, 69, 0, 0.55)); }
+}
+
+.videoFrame {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 196, 155, 0.42);
+  border: 1.5px solid rgba(255, 140, 66, 0.62);
   background: rgb(8, 8, 12);
   box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(0, 0, 0, 0.85);
+    0 24px 54px rgba(0, 0, 0, 0.68),
+    0 0 24px rgba(241, 69, 0, 0.28),
+    0 0 48px rgba(255, 168, 76, 0.14);
+  transition: border-color 280ms ease, box-shadow 300ms ease;
+}
+
+.videoFrameShell:hover .videoFrame {
+  border-color: rgba(255, 210, 150, 0.95);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.76),
+    0 0 34px rgba(255, 118, 34, 0.58),
+    0 0 60px rgba(255, 188, 108, 0.26);
 }
 
 .video {

@@ -17,7 +17,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
             <div className={styles.workshopsHeadingRow}>
               <div>
                 <h1 className={styles.workshopsTitle}>Workshops<span>.</span></h1>
-                <p className={styles.workshopsLead}>Three sessions. Real skills. Things you can actually build.</p>
+                <p className={styles.workshopsLead}>Four sessions. Real skills. Things you can actually build.</p>
               </div>
               <div className={styles.workshopsHeaderAside}>
                 <strong>29—30 JAN 2027</strong>
@@ -32,6 +32,8 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
                 key={workshop.slug}
                 href={workshopPath(workshop.slug)}
                 className={styles.workshopCard}
+                data-forge-surface
+                data-forge-reveal=""
               >
                 <span className={styles.workshopCardTop}>
                   <span className={styles.workshopNumber}>SESSION / {String(index + 1).padStart(2, "0")}</span>

@@ -25,7 +25,7 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
 
   return <div className={`${styles.surface} ${styles.steelCutCards}`}>
     <div className={styles.detailGrid}>
-      <div className={styles.mainColumn}>
+      <div className={styles.mainColumn} data-forge-reveal="" data-forge-dir="left" data-forge-glaze="true">
         <header className={styles.intro}>
           <span className={styles.eyebrow}>{bayLabel} / E-SUMMIT ’27</span>
           <h1>{event.title}</h1>
@@ -51,33 +51,33 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
           </Link>
         </div>
 
-        <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal>
+        <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal data-forge-glaze="true">
           <div className={styles.sectionHeading}>
             <h2>Key overview</h2>
             <span>ESSENTIALS</span>
           </div>
           <div className={styles.prizes}>
-            <div>
+            <div data-forge-surface>
               <span>Eligibility</span>
               <strong>{event.eligibility ?? "College students"}</strong>
             </div>
-            <div>
+            <div data-forge-surface>
               <span>Team size</span>
               <strong>{event.teamSize ?? "TBA"}</strong>
             </div>
-            <div>
+            <div data-forge-surface>
               <span>Prize pool</span>
               <strong>{prize?.total ?? "TBA"}</strong>
               {prize?.note && <p>{prize.note}</p>}
             </div>
-            <div>
+            <div data-forge-surface>
               <span>Participation fee</span>
               <strong>{fee ?? "TBA"}</strong>
             </div>
           </div>
         </section>
       </div>
-      <div id="event-registration" className={styles.registrationColumn}><EventRegistration facts={[
+      <div id="event-registration" className={styles.registrationColumn} data-forge-reveal="" data-forge-dir="right" data-forge-glaze="true"><EventRegistration facts={[
         { label: 'Event date', value: dateOnly },
         { label: 'Venue', value: event.venue },
         { label: 'Duration', value: event.duration },
@@ -86,9 +86,9 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
       ]} contacts={event.organizers} /></div>
     </div>
     <div className={styles.sectionsGrid}>
-      {event.timeline.length > 0 && <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal><div className={styles.sectionHeading}><h2>How it unfolds</h2><span>EVENT FORMAT</span></div><ol className={styles.timeline}>{event.timeline.map((item, index) => <li key={item.title}><span className={styles.step}>STAGE {String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></section>}
-      {event.details?.map((section) => <section className={`${styles.section} ${styles.sectionBox}`} key={section.title} data-motion-reveal><h2>{section.title}</h2><ul className={styles.list}>{section.points.map((point) => <li key={point}>{point}</li>)}</ul></section>)}
-      {!!event.rules?.length && <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal><h2>Guidelines & eligibility</h2><ul className={styles.list}>{event.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul></section>}
+      {event.timeline.length > 0 && <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal data-forge-glaze="true"><div className={styles.sectionHeading}><h2>How it unfolds</h2><span>EVENT FORMAT</span></div><ol className={styles.timeline}>{event.timeline.map((item, index) => <li key={item.title}><span className={styles.step}>STAGE {String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></section>}
+      {event.details?.map((section) => <section className={`${styles.section} ${styles.sectionBox}`} key={section.title} data-motion-reveal data-forge-glaze="true"><h2>{section.title}</h2><ul className={styles.list}>{section.points.map((point) => <li key={point}>{point}</li>)}</ul></section>)}
+      {!!event.rules?.length && <section className={`${styles.section} ${styles.sectionBox}`} data-motion-reveal data-forge-glaze="true"><h2>Guidelines & eligibility</h2><ul className={styles.list}>{event.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul></section>}
     </div>
   </div>;
 }

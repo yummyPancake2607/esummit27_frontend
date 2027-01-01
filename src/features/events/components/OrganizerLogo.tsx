@@ -1,4 +1,6 @@
+import Image from "next/image";
 import styles from "@/features/home/components/WorkshopsSection.module.css";
+
 export function OrganizerLogo({ slug }: { slug: string }) {
   if (slug === "ai-agent") {
     return (
@@ -30,6 +32,22 @@ export function OrganizerLogo({ slug }: { slug: string }) {
     );
   }
 
+  if (slug === "iot-bootcamp") {
+    return (
+      <div className={`${styles.brandTile} ${styles.arcLabsTile}`} aria-label="Arc Labs">
+        <div className={styles.arcLabsLogoWrap}>
+          <Image
+            src="/images/workshops/arc-labs-logo.png"
+            alt="Arc Labs"
+            fill
+            sizes="190px"
+            className={styles.arcLabsImg}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.brandTile} aria-label="Creator AI Studio">
       <svg viewBox="0 0 40 40" className={styles.emblemSvg} aria-hidden="true">
@@ -43,5 +61,3 @@ export function OrganizerLogo({ slug }: { slug: string }) {
     </div>
   );
 }
-
-

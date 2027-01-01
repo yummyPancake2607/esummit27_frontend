@@ -45,6 +45,18 @@
     linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 46%, rgba(16, 18, 22, 0.16) 100%);
 }
 
+.cardWrap:hover .card {
+  transform: translateY(-5px);
+}
+
+.cardWrap:hover .cardSurface::after {
+  transform: translate3d(135%, 0, 0);
+}
+
+.cardWrap:hover .cutoutWrap {
+  transform: scale(1.045);
+}
+
 .bottomFade {
   position: absolute;
   inset: auto 0 0 0;

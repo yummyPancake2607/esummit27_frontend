@@ -176,7 +176,7 @@ export function SpeakerStyleMemberCard({
 }: SpeakerStyleMemberCardProps) {
   return (
     <article className={styles.cardWrap} data-size={size}>
-      <div className={styles.card}>
+      <div className={styles.card} data-forge-surface>
         <div className={styles.cardSurface} aria-hidden="true">
           <div className={styles.patternLayer}>
             <ChainringCardBackdrop />
@@ -184,7 +184,7 @@ export function SpeakerStyleMemberCard({
           <div className={styles.bottomFade} />
         </div>
 
-        <div className={styles.photoFrame}>
+        <div className={styles.photoFrame} data-photo-glaze="true">
           {member.image ? (
             <Image
               src={member.image}

@@ -123,18 +123,83 @@
 }
 
 .gearBloom {
-  display: none;
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 138, 48, 0.34) 0%,
+    rgba(241, 69, 0, 0.16) 44%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  animation: gearReactorPulse 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gearRingPulse {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 152, 74, 0.45);
+  box-shadow:
+    0 0 20px rgba(241, 69, 0, 0.28),
+    inset 0 0 20px rgba(241, 69, 0, 0.16);
+  animation: gearRingRotate 14s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gearSparkCanvas {
+  position: absolute;
+  inset: -32%;
+  width: 164%;
+  height: 164%;
+  pointer-events: none;
+  z-index: 4;
 }
 
 .centerGearWrap[data-hovered] .gearBloom {
   opacity: 1;
+  filter: blur(18px) brightness(1.35);
+}
+
+.centerGearWrap[data-hovered] .gearRingPulse {
+  border-color: rgba(255, 198, 128, 0.8);
+  box-shadow:
+    0 0 34px rgba(241, 69, 0, 0.55),
+    inset 0 0 28px rgba(255, 165, 84, 0.3);
+}
+
+@keyframes gearReactorPulse {
+  0% {
+    opacity: 0.68;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes gearRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .centerGearImg {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(255, 118, 36, 0.28)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
   animation: centerGearOrbitSpin 6s linear infinite;
   will-change: transform;
 }
@@ -201,11 +266,235 @@
 }
 
 .hoverHalo {
-  display: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 54%,
+    rgba(241, 69, 0, 0.3) 0%,
+    rgba(255, 168, 76, 0.12) 52%,
+    transparent 78%
+  );
+  opacity: 0.48;
+  filter: blur(18px);
+  transition: opacity 280ms ease, transform 280ms ease;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .card[data-focused="true"] .hoverHalo {
   opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Silhouette-contoured glowing outer lining matching the exact toolbox shape */
+.toolkitOutlineGlow {
+  position: absolute;
+  inset: 6px 8px;
+  z-index: 1;
+  background: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png")) center / contain no-repeat;
+  filter:
+    brightness(0)
+    invert(62%)
+    sepia(88%)
+    saturate(1900%)
+    hue-rotate(356deg)
+    drop-shadow(1.5px 0 0 #ff8c42)
+    drop-shadow(-1.5px 0 0 #ff8c42)
+    drop-shadow(0 1.5px 0 #ff8c42)
+    drop-shadow(0 -1.5px 0 #ff8c42)
+    drop-shadow(0 0 11px rgba(241, 69, 0, 0.78))
+    drop-shadow(0 0 24px rgba(255, 168, 76, 0.38));
+  opacity: 0.72;
+  transform: scale(1.012);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, filter 280ms ease;
+  pointer-events: none;
+}
+
+.card[data-focused="true"] .toolkitOutlineGlow {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.06);
+  filter:
+    brightness(0)
+    invert(86%)
+    sepia(45%)
+    saturate(1600%)
+    hue-rotate(335deg)
+    drop-shadow(2px 0 0 #ffd296)
+    drop-shadow(-2px 0 0 #ffd296)
+    drop-shadow(0 2px 0 #ffd296)
+    drop-shadow(0 -2px 0 #ffd296)
+    drop-shadow(0 0 16px rgba(255, 118, 34, 0.95))
+    drop-shadow(0 0 34px rgba(255, 188, 108, 0.62));
+}
+
+/* Traveling spark/light sweep masked strictly to the outer contour of the toolbox */
+.toolkitOutlineSweep {
+  position: absolute;
+  inset: 4px 6px;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  transform: scale(1.028);
+  filter: blur(2px);
+  opacity: 0.72;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  pointer-events: none;
+}
+
+.card[data-focused="true"] .toolkitOutlineSweep {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.072);
+}
+
+.outlineBeam {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 275deg,
+    rgba(255, 128, 36, 0.85) 318deg,
+    rgba(255, 246, 214, 0.98) 342deg,
+    transparent 360deg
+  );
+  animation: boundarySweepSpin 4.4s linear infinite;
+}
+
+.card[data-clock="right"] .outlineBeam,
+.card[data-clock="bottom"] .outlineBeam {
+  animation-delay: -2.2s;
+}
+
+.card[data-focused="true"] .outlineBeam {
+  animation-duration: 2.3s;
+}
+
+@keyframes boundarySweepSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toolkitInnerGlow {
+  position: absolute;
+  inset: 6px 8px;
+  background: radial-gradient(
+    ellipse 58% 46% at 50% 42%,
+    rgba(255, 212, 132, 0.56) 0%,
+    rgba(241, 69, 0, 0.3) 48%,
+    transparent 76%
+  );
+  -webkit-mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: toolkitContentBreath 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+
+.card[data-clock="left"] .toolkitInnerGlow {
+  background: radial-gradient(
+    ellipse 58% 46% at 50% 42%,
+    rgba(255, 162, 92, 0.58) 0%,
+    rgba(217, 38, 38, 0.3) 48%,
+    transparent 76%
+  );
+  animation-delay: -1.1s;
+}
+
+.card[data-clock="right"] .toolkitInnerGlow {
+  background: radial-gradient(
+    ellipse 58% 46% at 50% 42%,
+    rgba(138, 236, 255, 0.44) 0%,
+    rgba(241, 69, 0, 0.28) 50%,
+    transparent 76%
+  );
+  animation-delay: -2.1s;
+}
+
+.card[data-focused="true"] .toolkitInnerGlow {
+  transform: translateY(-4px) scale(1.045);
+  filter: brightness(1.35);
+}
+
+@keyframes toolkitContentBreath {
+  0% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+.toolkitSheen {
+  position: absolute;
+  inset: 6px 8px;
+  overflow: hidden;
+  -webkit-mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--toolbox-url, url("/images/homepage/toolbox/figma-events.png"));
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 4;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card[data-focused="true"] .toolkitSheen {
+  transform: translateY(-4px) scale(1.045);
+}
+
+.toolkitSheen::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.12) 44%,
+    rgba(255, 236, 198, 0.36) 50%,
+    rgba(255, 255, 255, 0.12) 56%,
+    transparent 66%
+  );
+  transform: translate3d(-135%, 0, 0);
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card[data-revealed="true"] .toolkitSheen::after {
+  animation: toolkitSheenSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 180ms 1;
+}
+
+.card[data-focused="true"] .toolkitSheen::after {
+  transform: translate3d(135%, 0, 0);
+}
+
+@keyframes toolkitSheenSweep {
+  0% { transform: translate3d(-135%, 0, 0); }
+  100% { transform: translate3d(135%, 0, 0); }
+}
+
+.conduitCross {
+  display: none;
 }
 
 .closedAssembly {
@@ -618,7 +907,11 @@
   }
 
   .centerGearImg,
-  .gearBloom {
+  .gearBloom,
+  .gearRingPulse,
+  .outlineBeam,
+  .toolkitInnerGlow,
+  .toolkitSheen::after {
     animation: none;
     transition: none;
   }
@@ -638,16 +931,30 @@
 
 /* Four toolkit bays around the mechanical clock gear. */
 .section { background: transparent; }
+.card {
+  --toolbox-url: url("/images/homepage/toolbox/figma-events.png");
+}
+.card[data-clock="top"],
+.card[data-clock="right"] {
+  --toolbox-url: url("/images/homepage/toolbox/figma-workshops.png");
+}
+.card[data-clock="bottom"] {
+  --toolbox-url: url("/images/homepage/toolbox/figma-about.png");
+}
 .card::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("/images/homepage/toolbox/figma-events.png") center / contain no-repeat;
+  inset: 6px 8px;
+  z-index: 2;
+  background: var(--toolbox-url) center / contain no-repeat;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
   pointer-events: none;
 }
-.card[data-clock="top"]::before,
-.card[data-clock="right"]::before { background-image: url("/images/homepage/toolbox/figma-workshops.png"); }
-.card[data-clock="bottom"]::before { background-image: url("/images/homepage/toolbox/figma-about.png"); }
+.card[data-focused="true"]::before {
+  transform: translateY(-4px) scale(1.045);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85));
+}
 .closedAssembly, .backAssembly, .frontAssembly { display: none; }
 @media (min-width: 900px) {
   .section { min-height: 980px; padding: 112px 3% 96px; }
@@ -656,41 +963,80 @@
   .heading { font-size: clamp(34px, 3.8vw, 50px); white-space: nowrap; }
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px) minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     align-items: center;
     justify-items: center;
-    row-gap: clamp(3.5rem, 6.5svh, 5rem);
-    column-gap: clamp(1.25rem, 2.8vw, 2.75rem);
+    row-gap: clamp(4.5rem, 8svh, 6rem);
+    column-gap: clamp(2.75rem, 5vw, 4.75rem);
     transform: none;
+  }
+  .conduitCross {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .conduitHorizontal {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      90deg,
+      rgba(241, 69, 0, 0.12),
+      rgba(255, 168, 76, 0.55) 50%,
+      rgba(241, 69, 0, 0.12)
+    );
+    box-shadow: 0 0 14px rgba(241, 69, 0, 0.35);
+  }
+  .conduitVertical {
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      rgba(241, 69, 0, 0.12),
+      rgba(255, 168, 76, 0.55) 50%,
+      rgba(241, 69, 0, 0.12)
+    );
+    box-shadow: 0 0 14px rgba(241, 69, 0, 0.35);
   }
   .card,
   .card[data-clock="top"],
   .card[data-clock="left"],
   .card[data-clock="right"],
   .card[data-clock="bottom"] {
-    width: min(100%, 305px);
-    height: 222px;
+    width: min(100%, 295px);
+    height: 214px;
     max-width: none;
     aspect-ratio: auto;
     align-self: center;
     justify-self: center;
-    transform: none;
   }
   .card[data-clock="top"] { grid-column: 2; grid-row: 1; }
   .card[data-clock="left"] { grid-column: 1; grid-row: 2; justify-self: end; }
   .card[data-clock="right"] { grid-column: 3; grid-row: 2; justify-self: start; }
   .card[data-clock="bottom"] { grid-column: 2; grid-row: 3; }
-  .card[data-revealed="true"],
-  .card[data-clock="left"][data-revealed="true"],
-  .card[data-clock="right"][data-revealed="true"] { transform: none; }
+  .card[data-revealed="true"]:not([data-focused="true"]):not([data-open="true"]),
+  .card[data-clock="left"][data-revealed="true"]:not([data-focused="true"]):not([data-open="true"]),
+  .card[data-clock="right"][data-revealed="true"]:not([data-focused="true"]):not([data-open="true"]) { transform: none; }
+  .card[data-focused="true"] {
+    transform: translateY(-7px) scale(1.03);
+  }
   .centerGearWrap {
     position: relative;
     display: block;
     grid-column: 2;
     grid-row: 2;
     inset: auto;
-    width: clamp(185px, 16vw, 232px);
+    width: clamp(142px, 12vw, 174px);
     aspect-ratio: 1;
     transform: none;
     z-index: 6;
@@ -702,7 +1048,7 @@
   .card .faceEvents,
   .card .faceSpeakers,
   .card .faceAbout {
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     bottom: auto;
     left: 0;
     right: 0;
@@ -716,6 +1062,11 @@
     line-height: 1.15;
     color: #f6d8d5;
     text-shadow: -2px 2px #a92128, 1px 1px #111;
+    transition: color 240ms ease, text-shadow 240ms ease;
+  }
+  .card[data-focused="true"] .clockLabel {
+    color: #ffffff;
+    text-shadow: -2px 2px #f14500, 0 0 16px rgba(255, 168, 76, 0.72);
   }
   .card[data-clock="top"] .clockLabel { font-size: clamp(20px, 2vw, 27px); color: #fff; }
   .card[data-clock="bottom"] .triggerButton { display: block; }
@@ -725,8 +1076,8 @@
   .triggerButton { inset: 0; }
 }
 @media (max-width: 899px) {
-  .grid { grid-template-columns: 1fr; gap: clamp(4.25rem, 8svh, 5.5rem); }
-  .centerGearWrap { display: block; grid-row: 3; width: min(42vw, 190px); }
+  .grid { grid-template-columns: 1fr; gap: clamp(4.75rem, 9svh, 6rem); }
+  .centerGearWrap { display: block; grid-row: 3; width: min(34vw, 148px); }
   .card[data-clock="bottom"] { grid-row: 5; }
   .card[data-clock="bottom"] .triggerButton { display: block; }
   .card .faceLettering,
@@ -734,7 +1085,7 @@
   .card .faceEvents,
   .card .faceSpeakers,
   .card .faceAbout {
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     bottom: auto;
     left: 0;
     right: 0;

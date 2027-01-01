@@ -117,7 +117,7 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
       inert={shutterState !== "open"}
     >
       <div className={styles.inner}>
-        <div className={styles.leftColumn}>
+        <div className={styles.leftColumn} data-forge-reveal="" data-forge-dir="left">
           <header className={styles.header}>
             <h2 id="industry-partners-heading" className={styles.heading}>
               <span>INDUSTRY</span>
@@ -128,7 +128,14 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
             </p>
           </header>
 
-          <div className={styles.statsBar} role="list" aria-label="E-Summit highlights">
+          <div
+            className={styles.statsBar}
+            data-forge-reveal=""
+            data-forge-dir="up"
+            data-forge-glaze="true"
+            role="list"
+            aria-label="E-Summit highlights"
+          >
             {STATS.map((stat) => (
               <div key={stat.label} className={styles.statItem} role="listitem">
                 <strong className={styles.statValue}>{stat.value}</strong>
@@ -140,13 +147,20 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
 
         <div
           className={styles.wheelViewport}
+          data-forge-reveal=""
+          data-forge-dir="right"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           aria-label="Rotating film reel of industry partners"
         >
           <div className={styles.activeNameWrap} aria-live="polite">
             <Link href="/sponsors" className={styles.activePartnerLink} key={activeSponsor.id}>
-              <span className={styles.activePartnerName}>{activeSponsor.name}</span>
+              <span
+                className={styles.activePartnerName}
+                data-spark-text={activeSponsor.name}
+              >
+                {activeSponsor.name}
+              </span>
               <span className={styles.activePartnerRule} aria-hidden="true" />
             </Link>
           </div>
@@ -182,8 +196,8 @@ export function IndustryPartnersSection({ shutterState = "open" }: IndustryPartn
                   onClick={() => focusSponsor(idx)}
                   className={`${styles.reelFrame} ${isActive ? styles.reelFrameActive : ""}`}
                   style={{
-                    left: `${50 + xPct}%`,
-                    top: `${50 + yPct}%`,
+                    left: `${(50 + xPct).toFixed(4)}%`,
+                    top: `${(50 + yPct).toFixed(4)}%`,
                     transform: `translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`,
                     opacity: opacity.toFixed(3),
                     zIndex: Math.round(10 + focusWeight * 20),

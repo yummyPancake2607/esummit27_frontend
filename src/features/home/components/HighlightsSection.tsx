@@ -17,7 +17,7 @@ export function HighlightsSection({ shutterState }: HighlightsSectionProps) {
       inert={shutterState !== "open"}
     >
       <div className={styles.inner}>
-        <div className={styles.header}>
+        <div className={styles.header} data-forge-reveal="" data-forge-dir="up">
           <div className={styles.headingGroup}>
             <h2 id="home-highlights-heading" className={styles.heading}>
               HIGHLIGHTS
@@ -29,18 +29,21 @@ export function HighlightsSection({ shutterState }: HighlightsSectionProps) {
           <span className={styles.subtitle}>E-SUMMIT &apos;26 RECAP</span>
         </div>
 
-        <div className={styles.videoFrame}>
-          <video
-            className={styles.video}
-            src="/videos/esum_2026.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label="Last year's E-Summit highlights video"
-          />
-          <div className={styles.contrastOverlay} aria-hidden="true" />
+        <div className={styles.videoFrameShell} data-forge-reveal="" data-forge-dir="snap">
+          <div className={styles.videoFrame} data-photo-glaze="true">
+            <video
+              className={styles.video}
+              src="/videos/esum_2026.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Last year's E-Summit highlights video"
+            />
+            <div className={styles.contrastOverlay} aria-hidden="true" />
+          </div>
+          <span className={styles.frameBoundaryTrace} aria-hidden="true" />
         </div>
       </div>
     </section>

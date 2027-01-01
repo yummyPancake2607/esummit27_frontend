@@ -39,7 +39,6 @@ export function Footer() {
             <a href="mailto:esummit@iiitn.ac.in" className={styles.emailLink}>
               esummit@iiitn.ac.in
             </a>
-            <Link href="/register" className={styles.register}>REGISTER <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
         <div className={styles.bottom}><span>© 2027 E-CELL, IIIT NAGPUR</span><a href="#main">BACK TO TOP ↑</a></div>

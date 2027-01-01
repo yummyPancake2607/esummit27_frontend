@@ -117,6 +117,8 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
 
       <div
         className={styles.viewport}
+        data-forge-reveal=""
+        data-forge-dir="up"
         role="region"
         aria-label="Workshop showcase"
         tabIndex={0}
@@ -157,7 +159,7 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
                 style={{ flex: "0 0 100%", width: "100%", minWidth: 0 }}
                 aria-hidden={idx !== activeIndex}
               >
-                <article className={styles.card}>
+                <article className={styles.card} data-forge-glaze="true">
                   <div className={styles.cardLeft}>
                     <div className={styles.cardLeftTop}>
                       <h3>{workshop.shortTitle}</h3>
@@ -176,11 +178,11 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
                     </Link>
                   </div>
 
-                  {hosts.length > 0 && (
+                  {hosts.length > 0 ? (
                     <div className={styles.cardHosts} data-multi={isMultiHost ? "true" : undefined}>
                       {hosts.map((host) => (
                         <div key={host.name} className={styles.hostCard}>
-                          <div className={styles.hostPhoto}>
+                          <div className={styles.hostPhoto} data-photo-glaze="true">
                             <Image
                               src={host.image}
                               alt={host.name}
@@ -192,6 +194,15 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
                           <span>{host.role}</span>
                         </div>
                       ))}
+                    </div>
+                  ) : (
+                    <div className={styles.cardSpecsBox} aria-label="Workshop highlights">
+                      <span className={styles.specsBadge}>POWERED BY ARC LABS</span>
+                      <ul className={styles.specsList}>
+                        <li><strong>Date</strong><span>{workshop.date}</span></li>
+                        <li><strong>Team</strong><span>{workshop.teamSize ?? "5 students / kit"}</span></li>
+                        <li><strong>Build</strong><span>3 Mini + 2 Major Projects</span></li>
+                      </ul>
                     </div>
                   )}
                 </article>

@@ -59,7 +59,7 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
           <span />
         </span>
         {slot.logoUrl && (
-          <span className={styles.logoFrame}>
+          <span className={styles.logoFrame} data-photo-glaze="true">
             <Image
               src={slot.logoUrl}
               alt={slot.name ?? `Bay ${slot.bayNumber} sponsor`}
@@ -118,7 +118,7 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
             href={websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.plate}
+            className={styles.plate} data-forge-surface
             aria-label={`Visit ${displayName} website`}
           >
             {cardContent}
@@ -126,7 +126,7 @@ export function SponsorBayCard({ slot, index, ignited, onInquire }: SponsorBayCa
         ) : (
           <button
             type="button"
-            className={styles.plate}
+            className={styles.plate} data-forge-surface
             aria-label={
               hasName
                 ? `View sponsor ${displayName} in bay ${slot.bayNumber}`
