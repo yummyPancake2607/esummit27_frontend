@@ -137,7 +137,7 @@
   position: fixed;
   top: -10px;
   right: clamp(24px, 6.2vw, 112px);
-  z-index: 40;
+  z-index: 4;
   width: clamp(128px, 13vw, 206px);
   height: clamp(600px, 88vh, 920px);
   perspective: 1100px;
