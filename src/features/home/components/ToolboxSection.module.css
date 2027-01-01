@@ -963,7 +963,7 @@
   .heading { font-size: clamp(34px, 3.8vw, 50px); white-space: nowrap; }
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 295px minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     align-items: center;
     justify-items: center;
