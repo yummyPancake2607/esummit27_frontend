@@ -114,6 +114,7 @@
 .surface .contacts > div + div { margin-top: 10px; }
 .surface .intro p, .surface .bodyCopy, .surface .timeline p, .surface .list { color: #f4f4f6; }
 .sectionsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; align-items: stretch; }
+.sectionsGrid > .sectionBox:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .surface .sectionBox { margin-top: 0; padding: 14px 16px; border: 1px solid var(--ev-border); border-radius: 10px; background: var(--ev-surface); backdrop-filter: blur(8px); }
 .surface .sectionBox h2 { font-size: clamp(17px, 1.6vw, 21px); margin-bottom: 12px; }
 .surface .timeline li { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px 0; }

@@ -11,7 +11,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
         <div className={styles.workshopsShell}>
           <header className={styles.workshopsHeader}>
             <div className={styles.workshopsKicker}>
-              <span className={styles.bayStamp}>{bayLabel} • E-SUMMIT ’27</span>
+              <span className={styles.bayStamp}>E-SUMMIT ’27</span>
               <span>THE WORKSHOP SERIES</span>
             </div>
             <div className={styles.workshopsHeadingRow}>
@@ -39,7 +39,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
                   <span className={styles.workshopNumber}>SESSION / {String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.workshopCardDate}>{workshop.date.toUpperCase()}</span>
                 </span>
-                <WorkshopIdentity workshop={workshop} compact />
+                <WorkshopIdentity workshop={workshop} compact horizontal />
                 <strong className={styles.workshopCardTitle}>{workshop.shortTitle}</strong>
                 <span className={styles.workshopCardSummary}>{workshop.summary}</span>
                 {(workshop.time || workshop.venue) && (

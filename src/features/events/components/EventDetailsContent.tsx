@@ -27,7 +27,7 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
     <div className={styles.detailGrid}>
       <div className={styles.mainColumn} data-forge-reveal="" data-forge-dir="left" data-forge-glaze="true">
         <header className={styles.intro}>
-          <span className={styles.eyebrow}>{bayLabel} / E-SUMMIT ’27</span>
+          <span className={styles.eyebrow}>E-SUMMIT ’27</span>
           <h1>{event.title}</h1>
           <p>{event.description}</p>
         </header>
