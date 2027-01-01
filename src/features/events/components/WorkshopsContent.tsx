@@ -37,19 +37,10 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
               >
                 <span className={styles.workshopCardTop}>
                   <span className={styles.workshopNumber}>SESSION / {String(index + 1).padStart(2, "0")}</span>
-                  <span className={styles.workshopCardDate}>{workshop.date.toUpperCase()}</span>
                 </span>
                 <WorkshopIdentity workshop={workshop} compact horizontal />
                 <strong className={styles.workshopCardTitle}>{workshop.shortTitle}</strong>
                 <span className={styles.workshopCardSummary}>{workshop.summary}</span>
-                {(workshop.time || workshop.venue) && (
-                  <span className={styles.workshopCardSummary}>
-                    {workshop.venue ? `Venue: ${workshop.venue}` : ""}
-                    {workshop.venue && workshop.time && workshop.time !== "To be decided" ? " • " : ""}
-                    {workshop.time && workshop.time !== "To be decided" ? workshop.time : ""}
-                  </span>
-                )}
-                {workshop.registrationFee && <span className={styles.workshopCardSummary}>Registration: {workshop.registrationFee}</span>}
                 <span className={styles.workshopCardFooter}>
                   <span>Explore session</span>
                   <span className={styles.workshopCardArrow} aria-hidden="true">↗</span>
