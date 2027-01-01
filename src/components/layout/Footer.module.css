@@ -34,6 +34,8 @@
 .addressText { font-size: 0.9rem !important; line-height: 1.4 !important; color: #b8b3aa !important; }
 .emailLink { display: block; margin-top: 8px; color: #ff6b35; font-family: var(--font-cuprum), sans-serif; font-size: 0.96rem; text-decoration: none; transition: color 200ms ease, transform 200ms ease; }
 .emailLink:hover { color: #ff8e61; text-decoration: underline; transform: translateX(2px); }
+.socialLink { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; color: #eee9df; font-family: var(--font-cuprum), sans-serif; font-size: 0.9rem; text-decoration: none; transition: color 200ms ease, transform 200ms ease; }
+.socialLink:hover { color: #ff6b35; transform: translateX(2px); }
 .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #aaa59c; font-family: var(--font-cuprum), sans-serif; font-size: .74rem; letter-spacing: .08em; }
 .bottom a { color: #ff814a; text-decoration: none; white-space: nowrap; transition: color 200ms ease, transform 200ms ease; }
 @media (max-width: 820px) { .top { grid-template-columns: 1fr 1fr; gap: 26px; padding: 24px 0; } .brand { grid-column: 1 / -1; } }
