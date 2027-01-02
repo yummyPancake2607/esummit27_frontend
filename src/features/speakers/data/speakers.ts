@@ -24,8 +24,8 @@ export const currentSpeakers: Speaker[] = [
     company: "Founder of Beast Life",
     edition: "E-Summit '27",
     tag: "Keynote '27",
-    image: "/images/speakers/gaurav-taneja-cutout.png",
-    cutoutImage: "/images/speakers/gaurav-taneja-cutout.png",
+    image: "/images/speakers/gaurav-taneja-cutout-v2.png",
+    cutoutImage: "/images/speakers/gaurav-taneja-cutout-v2.png",
     portraitVariant: "male",
     shortBio:
       "Commercial pilot, IIT Kharagpur alumnus, creator behind Flying Beast, and Founder of Beast Life.",
