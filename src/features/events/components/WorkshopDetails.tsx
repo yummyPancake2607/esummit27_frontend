@@ -11,6 +11,7 @@ function getWorkshopContainerColor(asset: string): string {
   if (asset.includes("startup-street")) return "orange";
   if (asset.includes("nagpur-startup")) return "yellow";
   if (asset.includes("hackathon")) return "dark green";
+  if (asset.includes("rebranding-wars")) return "blue";
   return "purple";
 }
 

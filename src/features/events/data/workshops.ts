@@ -216,7 +216,7 @@ export const workshops: Workshop[] = [
     title: "Build It Live: IoT Bootcamp – powered by Arc Labs",
     shortTitle: "Build It Live: IoT Bootcamp",
     category: "IoT & Embedded Systems",
-    containerAsset: "/images/events/container-nagpur-startup.png",
+    containerAsset: "/images/events/container-rebranding-wars.png",
     date: "30th Jan 2027",
     startDate: "2027-01-30",
     time: "30th Jan – 10:00 AM to 4:00 PM",

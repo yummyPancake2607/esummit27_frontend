@@ -13,6 +13,8 @@ export const posterHeadingFractions: Record<string, number> = {
   "case-study.webp": 0.50,
   "ai-workshop.webp": 0.64,
   "finance-workshop.webp": 0.76,
+  "agentic-ai-workshop.webp": 0.68,
+  "iot-bootcamp-workshop.webp": 0.67,
 };
 
 export const fallbackPoster = {
@@ -40,6 +42,8 @@ export function getEventPoster(event: SummitEvent) {
 }
 
 export const workshopPosters: Record<string, { src: string; alt: string }> = {
+  "ai-agent": { src: "/images/events/posters/agentic-ai-workshop.webp", alt: "Hands-on Agentic AI Workshop poster" },
   finance: { src: "/images/events/posters/finance-workshop.webp", alt: "Finance and Stock Market workshop poster" },
   "ai-content": { src: "/images/events/posters/ai-workshop.webp", alt: "AI Content Creation and Monetisation workshop poster" },
+  "iot-bootcamp": { src: "/images/events/posters/iot-bootcamp-workshop.webp", alt: "Build It Live: IoT Bootcamp poster" },
 };
